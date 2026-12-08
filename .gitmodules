@@ -1,0 +1,3 @@
+[submodule "plugins/moa-agent-plugin"]
+	path = plugins/moa-agent-plugin
+	url = https://github.com/chirag127/moa-agent-plugin.git

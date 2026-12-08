@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "echo": {
+        "type": "local",
+        "command": [
+          "node",
+          ".opencode/ak/ak-sample/src/server.mjs"
+        ],
+        "environment": {
+          "SAMPLE_BASE_URL": "{env:AK_SAMPLE_BASE_URL}",
+          "SAMPLE_API_KEY": "{env:AK_SAMPLE_API_KEY}"
+        }
+      }
+    }
+  }
+}

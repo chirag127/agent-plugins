@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "description": "What each target can express. Generated from tools/generator/src/capabilities.ts; per-plugin drops go to dist/capability-matrix.json.",
+  "targets": {
+    "claude": {
+      "tier": "source",
+      "formatStatus": "VERIFIED",
+      "install": "/plugin marketplace add chirag127/agent-plugins, then /plugin install <name>@agent-plugins",
+      "sources": [
+        "https://code.claude.com/docs/en/plugins-reference"
+      ],
+      "supported": {
+        "skills": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "agents": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "hooks": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "mcpServers": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "lspServers": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "workflows": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "commands": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "outputStyles": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "monitors": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "themes": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "dependencies": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        },
+        "userConfig": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Source format. It is validated in place with claude plugin validate."
+        }
+      }
+    },
+    "opencode": {
+      "tier": "full",
+      "formatStatus": "LIKELY",
+      "install": "Copy dist/opencode into the project root. It adds .opencode/ and opencode.json; merge opencode.json if you already have one.",
+      "sources": [
+        "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/skills.mdx",
+        "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/agents.mdx",
+        "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx",
+        "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/build/plugins/server.mdx"
+      ],
+      "supported": {
+        "skills": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": ".opencode/skills/<id>/SKILL.md with name and description."
+        },
+        "agents": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": ".opencode/agents/<id>.md with description, mode: subagent and permissions."
+        },
+        "hooks": {
+          "supported": true,
+          "status": "LIKELY",
+          "note": "A generated .opencode/plugins/<plugin>.js runs PreToolUse and PostToolUse through ctx.tool.hook execute.before and execute.after, in the background. SessionStart runs once at plugin setup [GUESS]. Other events are dropped."
+        },
+        "mcpServers": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "opencode.json mcp.servers with type local (command array) or remote."
+        },
+        "lspServers": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "workflows": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Claude Code workflows have no equivalent in this target."
+        },
+        "commands": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "outputStyles": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "monitors": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "themes": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "dependencies": {
+          "supported": false,
+          "status": "LIKELY",
+          "note": "No plugin dependency field; install each plugin on its own."
+        },
+        "userConfig": {
+          "supported": true,
+          "status": "LIKELY",
+          "note": "Becomes {env:NAME} references. Set the variables before you start."
+        }
+      }
+    },
+    "agy": {
+      "tier": "full",
+      "formatStatus": "VERIFIED",
+      "install": "Run agy plugin validate dist/agy --strict, then install the folder with agy plugin install [GUESS for local paths].",
+      "sources": [
+        "agy plugin validate --strict --json (Antigravity CLI 1.5), probe runs on 2026-12-09"
+      ],
+      "supported": {
+        "skills": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "skills/<id>/SKILL.md at the plugin root."
+        },
+        "agents": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "agents/<id>.md. tools must be a YAML list. Claude model aliases are not valid tiers, so model is dropped."
+        },
+        "hooks": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "hooks.json keyed by hook name. PreToolUse and PostToolUse take matcher groups; SessionStart and Stop take flat handler lists. Commands run in the plugin folder. Tool names are mapped to Antigravity names [LIKELY]."
+        },
+        "mcpServers": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "mcp_config.json mcpServers, with variables for user settings."
+        },
+        "lspServers": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "workflows": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Claude Code workflows have no equivalent in this target."
+        },
+        "commands": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "outputStyles": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "monitors": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "themes": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "dependencies": {
+          "supported": false,
+          "status": "LIKELY",
+          "note": "No plugin dependency field; install each plugin on its own."
+        },
+        "userConfig": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Declared as mcp_config.json variables; the user fills them in."
+        }
+      }
+    },
+    "codex": {
+      "tier": "core",
+      "formatStatus": "LIKELY",
+      "install": "Add dist/codex as a Codex plugin from a marketplace (codex plugin marketplace add) [GUESS].",
+      "sources": [
+        "https://github.com/openai/codex/blob/main/codex-rs/core-plugins/src/manifest.rs",
+        "https://github.com/openai/codex/blob/main/codex-rs/codex-mcp/src/agent_plugin_config.rs",
+        "https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/host_roots.rs"
+      ],
+      "supported": {
+        "skills": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "skills/<id>/SKILL.md named by .codex-plugin/plugin.json."
+        },
+        "agents": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only."
+        },
+        "hooks": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only. Codex reads plugin hooks.json with async handlers, so hooks can be added later."
+        },
+        "mcpServers": {
+          "supported": true,
+          "status": "LIKELY",
+          "note": ".mcp.json named by .codex-plugin/plugin.json. ${PLUGIN_ROOT} and ${PLUGIN_DATA} expand in args, env and cwd [VERIFIED in source]."
+        },
+        "lspServers": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "workflows": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Claude Code workflows have no equivalent in this target."
+        },
+        "commands": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "outputStyles": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "monitors": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "themes": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "dependencies": {
+          "supported": false,
+          "status": "LIKELY",
+          "note": "No plugin dependency field; install each plugin on its own."
+        },
+        "userConfig": {
+          "supported": true,
+          "status": "GUESS",
+          "note": "Becomes ${NAME} references in .mcp.json env; expansion of other variables is unverified."
+        }
+      }
+    },
+    "kilo": {
+      "tier": "core",
+      "formatStatus": "LIKELY",
+      "install": "Copy dist/kilo into the project root. Merge .kilo/kilo.json with your own config.",
+      "sources": [
+        "https://github.com/kilo-org/kilocode/blob/main/packages/kilo-docs/pages/customize/skills.md",
+        "https://github.com/kilo-org/kilocode/blob/main/packages/kilo-docs/pages/automate/mcp/using-in-kilo-code.md"
+      ],
+      "supported": {
+        "skills": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": ".kilo/skills/<id>/SKILL.md."
+        },
+        "agents": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only. Kilo reads .kilo/agents/*.md, so agents can be added later."
+        },
+        "hooks": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only."
+        },
+        "mcpServers": {
+          "supported": true,
+          "status": "LIKELY",
+          "note": "mcp key with type local (command array, environment, enabled) [VERIFIED]; project file .kilo/kilo.json [LIKELY]."
+        },
+        "lspServers": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "workflows": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Claude Code workflows have no equivalent in this target."
+        },
+        "commands": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "outputStyles": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "monitors": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "themes": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "dependencies": {
+          "supported": false,
+          "status": "LIKELY",
+          "note": "No plugin dependency field; install each plugin on its own."
+        },
+        "userConfig": {
+          "supported": true,
+          "status": "LIKELY",
+          "note": "Becomes {env:NAME} references."
+        }
+      }
+    },
+    "copilot": {
+      "tier": "core",
+      "formatStatus": "LIKELY",
+      "install": "Load dist/copilot with copilot --plugin-dir, or install it from the repository subfolder [LIKELY].",
+      "sources": [
+        "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-cli-plugins",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
+        "https://github.com/github/copilot-cli/blob/main/changelog.md"
+      ],
+      "supported": {
+        "skills": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "Legacy plugin layout: plugin.json at the root and skills/<id>/SKILL.md."
+        },
+        "agents": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only. Copilot reads agents/*.agent.md, so agents can be added later."
+        },
+        "hooks": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only."
+        },
+        "mcpServers": {
+          "supported": true,
+          "status": "LIKELY",
+          "note": ".mcp.json at the plugin root [VERIFIED]; entry shape follows the Claude-style mcpServers map [LIKELY]. ${PLUGIN_ROOT} expands for stdio servers [VERIFIED]."
+        },
+        "lspServers": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only. Copilot reads lsp.json."
+        },
+        "workflows": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Claude Code workflows have no equivalent in this target."
+        },
+        "commands": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "outputStyles": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "monitors": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "themes": {
+          "supported": false,
+          "status": "GUESS",
+          "note": "Not mapped by the generator."
+        },
+        "dependencies": {
+          "supported": false,
+          "status": "LIKELY",
+          "note": "No plugin dependency field; install each plugin on its own."
+        },
+        "userConfig": {
+          "supported": true,
+          "status": "LIKELY",
+          "note": "Becomes ${NAME} host environment references in env [VERIFIED in changelog]."
+        }
+      }
+    },
+    "skills": {
+      "tier": "skills-only",
+      "formatStatus": "VERIFIED",
+      "install": "Copy each folder in dist/skills into ~/.agents/skills/ (Cursor, Hermes, Kiro, Qoder and other Agent Skills tools).",
+      "sources": [
+        "https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/host_roots.rs",
+        "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/skills.mdx"
+      ],
+      "supported": {
+        "skills": {
+          "supported": true,
+          "status": "VERIFIED",
+          "note": "<id>/SKILL.md folders for ~/.agents/skills."
+        },
+        "agents": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "hooks": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "mcpServers": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "lspServers": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "workflows": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "commands": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "outputStyles": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "monitors": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "themes": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "dependencies": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted."
+        },
+        "userConfig": {
+          "supported": false,
+          "status": "VERIFIED",
+          "note": "Skills-only tier: only SKILL.md folders are emitted. user_config references become ${NAME} text placeholders."
+        }
+      }
+    }
+  }
+}

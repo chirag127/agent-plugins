@@ -1,0 +1,27 @@
+{
+  "name": "agent-plugins",
+  "version": "0.1.0",
+  "description": "Marketplace of ak-* plugins for Claude Code and other coding agents, with a one-source multi-target generator and CI gates.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check tools ci",
+    "test": "node --test --test-timeout=60000 tools/generator/tests/*.test.ts ci/tests/*.test.ts",
+    "gen": "node tools/generator/src/cli.ts",
+    "ci:validate": "node ci/validate-all.ts",
+    "ci:eval": "node ci/eval-all.ts",
+    "ci:regen": "node ci/regen-check.ts",
+    "ci:sanitize": "node ci/sanitize-gate.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

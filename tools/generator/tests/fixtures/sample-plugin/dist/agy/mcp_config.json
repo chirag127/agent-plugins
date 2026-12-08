@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "echo": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/src/server.mjs"
+      ],
+      "env": {
+        "SAMPLE_BASE_URL": "${AK_SAMPLE_BASE_URL}",
+        "SAMPLE_API_KEY": "${AK_SAMPLE_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "AK_SAMPLE_API_KEY",
+          "title": "API key",
+          "description": "Token for the sample server."
+        },
+        {
+          "name": "AK_SAMPLE_BASE_URL",
+          "title": "Base URL",
+          "description": "API base URL for the sample server."
+        }
+      ]
+    }
+  }
+}

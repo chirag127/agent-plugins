@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "plugin": "ak-sample",
+  "version": "0.1.0",
+  "sourceFormat": "claude-code",
+  "warnings": [],
+  "targets": {
+    "claude": {
+      "tier": "source",
+      "formatStatus": "VERIFIED",
+      "install": "/plugin marketplace add chirag127/agent-plugins, then /plugin install <name>@agent-plugins",
+      "emittedFiles": 0,
+      "notes": [
+        "Source format. Validate it in place with claude plugin validate."
+      ],
+      "drops": []
+    },
+    "opencode": {
+      "tier": "full",
+      "formatStatus": "LIKELY",
+      "install": "Copy dist/opencode into the project root. It adds .opencode/ and opencode.json; merge opencode.json if you already have one.",
+      "emittedFiles": 8,
+      "notes": [
+        "Hooks run in the background through a generated OpenCode plugin; they never block a tool call.",
+        "User setting api_key is read from the environment variable AK_SAMPLE_API_KEY.",
+        "User setting base_url is read from the environment variable AK_SAMPLE_BASE_URL."
+      ],
+      "drops": [
+        {
+          "component": "workflows",
+          "feature": "all",
+          "reason": "Claude Code workflows have no equivalent in this target.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "agents",
+          "feature": "reviewer: model",
+          "reason": "OpenCode needs provider/model, not a Claude alias.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "hooks",
+          "feature": "SessionStart: asyncRewake",
+          "reason": "OpenCode has no rewake on exit code 2.",
+          "status": "GUESS"
+        },
+        {
+          "component": "hooks",
+          "feature": "SessionEnd",
+          "reason": "No matching OpenCode plugin hook is mapped.",
+          "status": "GUESS"
+        },
+        {
+          "component": "scripts",
+          "feature": "CLAUDE_PLUGIN_* environment",
+          "reason": "A runtime script reads CLAUDE_PLUGIN_* variables, which this target does not set. The script must fall back on its own.",
+          "status": "LIKELY"
+        }
+      ]
+    },
+    "agy": {
+      "tier": "full",
+      "formatStatus": "VERIFIED",
+      "install": "Run agy plugin validate dist/agy --strict, then install the folder with agy plugin install [GUESS for local paths].",
+      "emittedFiles": 9,
+      "notes": [
+        "Hook commands run in the plugin folder and stay async.",
+        "Hook scripts get the Antigravity JSON payload on stdin, which may differ from Claude Code [GUESS].",
+        "User setting api_key is read from the environment variable AK_SAMPLE_API_KEY.",
+        "User setting base_url is read from the environment variable AK_SAMPLE_BASE_URL."
+      ],
+      "drops": [
+        {
+          "component": "workflows",
+          "feature": "all",
+          "reason": "Claude Code workflows have no equivalent in this target.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "agents",
+          "feature": "reviewer: model",
+          "reason": "Claude model aliases are not valid Antigravity model tiers.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "agents",
+          "feature": "reviewer: color",
+          "reason": "Agent color is not mapped.",
+          "status": "GUESS"
+        },
+        {
+          "component": "hooks",
+          "feature": "SessionStart: matcher startup",
+          "reason": "This Antigravity event takes no matcher.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "hooks",
+          "feature": "SessionStart: asyncRewake",
+          "reason": "Antigravity has no rewake on exit code 2. The hook still runs in the background.",
+          "status": "LIKELY"
+        },
+        {
+          "component": "hooks",
+          "feature": "SessionEnd",
+          "reason": "Antigravity hook events are SessionStart, PreInvocation, PostInvocation, Stop, PreToolUse and PostToolUse.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "scripts",
+          "feature": "CLAUDE_PLUGIN_* environment",
+          "reason": "A runtime script reads CLAUDE_PLUGIN_* variables, which this target does not set. The script must fall back on its own.",
+          "status": "LIKELY"
+        }
+      ]
+    },
+    "codex": {
+      "tier": "core",
+      "formatStatus": "LIKELY",
+      "install": "Add dist/codex as a Codex plugin from a marketplace (codex plugin marketplace add) [GUESS].",
+      "emittedFiles": 6,
+      "notes": [
+        "User setting api_key is read from the environment variable AK_SAMPLE_API_KEY.",
+        "User setting base_url is read from the environment variable AK_SAMPLE_BASE_URL."
+      ],
+      "drops": [
+        {
+          "component": "agents",
+          "feature": "all",
+          "reason": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "hooks",
+          "feature": "all",
+          "reason": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only. Codex reads plugin hooks.json with async handlers, so hooks can be added later.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "workflows",
+          "feature": "all",
+          "reason": "Claude Code workflows have no equivalent in this target.",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    "kilo": {
+      "tier": "core",
+      "formatStatus": "LIKELY",
+      "install": "Copy dist/kilo into the project root. Merge .kilo/kilo.json with your own config.",
+      "emittedFiles": 5,
+      "notes": [
+        "User setting api_key is read from the environment variable AK_SAMPLE_API_KEY.",
+        "User setting base_url is read from the environment variable AK_SAMPLE_BASE_URL."
+      ],
+      "drops": [
+        {
+          "component": "agents",
+          "feature": "all",
+          "reason": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only. Kilo reads .kilo/agents/*.md, so agents can be added later.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "hooks",
+          "feature": "all",
+          "reason": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only.",
+          "status": "GUESS"
+        },
+        {
+          "component": "workflows",
+          "feature": "all",
+          "reason": "Claude Code workflows have no equivalent in this target.",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    "copilot": {
+      "tier": "core",
+      "formatStatus": "LIKELY",
+      "install": "Load dist/copilot with copilot --plugin-dir, or install it from the repository subfolder [LIKELY].",
+      "emittedFiles": 6,
+      "notes": [
+        "User setting api_key is read from the environment variable AK_SAMPLE_API_KEY.",
+        "User setting base_url is read from the environment variable AK_SAMPLE_BASE_URL."
+      ],
+      "drops": [
+        {
+          "component": "agents",
+          "feature": "all",
+          "reason": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only. Copilot reads agents/*.agent.md, so agents can be added later.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "hooks",
+          "feature": "all",
+          "reason": "Core tier (decision 2026-12-08): skills, MCP servers and an AGENTS.md fragment only.",
+          "status": "GUESS"
+        },
+        {
+          "component": "workflows",
+          "feature": "all",
+          "reason": "Claude Code workflows have no equivalent in this target.",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    "skills": {
+      "tier": "skills-only",
+      "formatStatus": "VERIFIED",
+      "install": "Copy each folder in dist/skills into ~/.agents/skills/ (Cursor, Hermes, Kiro, Qoder and other Agent Skills tools).",
+      "emittedFiles": 2,
+      "notes": [
+        "User setting base_url is read from the environment variable AK_SAMPLE_BASE_URL."
+      ],
+      "drops": [
+        {
+          "component": "agents",
+          "feature": "all",
+          "reason": "Skills-only tier: only SKILL.md folders are emitted.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "hooks",
+          "feature": "all",
+          "reason": "Skills-only tier: only SKILL.md folders are emitted.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "mcpServers",
+          "feature": "all",
+          "reason": "Skills-only tier: only SKILL.md folders are emitted.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "workflows",
+          "feature": "all",
+          "reason": "Skills-only tier: only SKILL.md folders are emitted.",
+          "status": "VERIFIED"
+        },
+        {
+          "component": "userConfig",
+          "feature": "all",
+          "reason": "Skills-only tier: only SKILL.md folders are emitted. user_config references become ${NAME} text placeholders.",
+          "status": "VERIFIED"
+        }
+      ]
+    }
+  }
+}

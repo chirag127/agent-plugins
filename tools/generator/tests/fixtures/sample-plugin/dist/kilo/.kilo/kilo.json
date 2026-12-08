@@ -1,0 +1,16 @@
+{
+  "mcp": {
+    "echo": {
+      "type": "local",
+      "command": [
+        "node",
+        ".kilo/ak/ak-sample/src/server.mjs"
+      ],
+      "enabled": true,
+      "environment": {
+        "SAMPLE_BASE_URL": "{env:AK_SAMPLE_BASE_URL}",
+        "SAMPLE_API_KEY": "{env:AK_SAMPLE_API_KEY}"
+      }
+    }
+  }
+}

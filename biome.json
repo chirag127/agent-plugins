@@ -1,0 +1,29 @@
+{
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "arrowParentheses": "asNeeded"
+    }
+  },
+  "linter": {
+    "rules": {
+      "suspicious": {
+        "noTemplateCurlyInString": "off"
+      }
+    }
+  },
+  "files": {
+    "includes": [
+      "tools/**",
+      "ci/**",
+      "*.json",
+      "!tools/generator/tests/fixtures",
+      "!tools/generator/capability-matrix.json"
+    ]
+  }
+}

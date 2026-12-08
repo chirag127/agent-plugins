@@ -1,0 +1,11 @@
+{
+  "name": "ak-sample",
+  "version": "0.1.0",
+  "description": "Sample plugin used by the ak-gen tests.",
+  "keywords": [
+    "sample",
+    "test"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

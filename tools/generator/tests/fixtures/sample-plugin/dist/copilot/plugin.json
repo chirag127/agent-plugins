@@ -1,0 +1,15 @@
+{
+  "name": "ak-sample",
+  "description": "Sample plugin used by the ak-gen tests.",
+  "version": "0.1.0",
+  "author": {
+    "name": "chirag127",
+    "url": "https://github.com/chirag127"
+  },
+  "repository": "https://github.com/chirag127/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "sample",
+    "test"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ak-sample",
+  "version": "0.1.0",
+  "description": "Sample plugin used by the ak-gen tests.",
+  "author": {
+    "name": "chirag127",
+    "url": "https://github.com/chirag127"
+  },
+  "repository": "https://github.com/chirag127/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "sample",
+    "test"
+  ]
+}

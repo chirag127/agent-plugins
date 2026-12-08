@@ -1,0 +1,13 @@
+{
+  "name": "agent-plugins",
+  "owner": { "name": "chirag127", "url": "https://github.com/chirag127" },
+  "metadata": { "description": "ak-* plugins for Claude Code and other coding agents." },
+  "plugins": [
+    {
+      "name": "ak-moa",
+      "description": "Mixture of Agents: several models plan, critique and debate with web search and nested MCP tools; one aggregator merges the advice.",
+      "source": { "source": "github", "repo": "chirag127/moa-agent-plugin" },
+      "category": "development"
+    }
+  ]
+}

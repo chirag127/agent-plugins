@@ -219,7 +219,12 @@ export function loadDenyTerms(file: string): PatternRule[] {
       category: 'internal-ref' as const,
       severity: 'CRITICAL' as const,
       label: 'deny-list term',
-      regex: new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
+      // Whole-word match where the term starts or ends with a word character, so a short term
+      // such as an acronym does not fire inside ordinary words.
+      regex: new RegExp(
+        `${/^\w/.test(term) ? '\\b' : ''}${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${/\w$/.test(term) ? '\\b' : ''}`,
+        'i',
+      ),
     }));
 }
 

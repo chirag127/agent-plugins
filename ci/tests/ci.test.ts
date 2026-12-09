@@ -85,6 +85,16 @@ test('sanitize gate applies deny terms from a file and warns on loopback ports',
   assert.equal(runSanitizeGate({ rootDir: dir, useGit: false }).verdict, 'PASS WITH WARNINGS');
 });
 
+test('deny terms match whole words, not letters inside other words', t => {
+  const dir = tempDir(t);
+  const denyFile = path.join(tempDir(t), 'deny.txt');
+  fs.writeFileSync(denyFile, 'zq\n');
+  fs.writeFileSync(path.join(dir, 'a.md'), 'Run azqb and zqueue here.\n');
+  assert.equal(runSanitizeGate({ rootDir: dir, useGit: false, extraRules: loadDenyTerms(denyFile) }).verdict, 'PASS');
+  fs.writeFileSync(path.join(dir, 'b.md'), 'Talk to ZQ today.\n');
+  assert.equal(runSanitizeGate({ rootDir: dir, useGit: false, extraRules: loadDenyTerms(denyFile) }).verdict, 'FAIL');
+});
+
 test('sanitize gate passes this repository', () => {
   const report = runSanitizeGate({ rootDir: REPO, useGit: true });
   assert.notEqual(report.verdict, 'FAIL', JSON.stringify(report.findings, null, 2));

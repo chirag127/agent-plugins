@@ -1,0 +1,653 @@
+{
+  "$schema": "https://raw.githubusercontent.com/chirag127/project-pages/main/schema/site.config.schema.json",
+  "site": {
+    "title": "agent-plugins",
+    "description": "The ak-* plugins for Claude Code: what each one adds, how to install it, what changed, and what data it touches.",
+    "url": "https://agent-plugins.pages.dev",
+    "repoUrl": "https://github.com/chirag127/agent-plugins"
+  },
+  "projects": [
+    {
+      "slug": "ak-auto-format",
+      "name": "ak-auto-format",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/auto-format-agent-plugin",
+      "summary": "An async formatter hook for Claude Code. After Claude edits a file, it formats only the changed lines of tracked files, and skips gitignored and third-party folders.",
+      "path": "plugins/auto-format-agent-plugin",
+      "homepage": "https://github.com/chirag127/auto-format-agent-plugin",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
+          { "label": "Install the plugin", "command": "claude plugin install ak-auto-format@agent-plugins" }
+        ],
+        "notes": "Needs Claude Code 2.1.331 or later and Node.js. The formatters themselves (Biome, Prettier, Ruff, gofumpt, rustfmt, shfmt, Taplo, markdownlint) are installed separately."
+      },
+      "details": {
+        "pluginName": "ak-auto-format",
+        "marketplace": "chirag127/agent-plugins",
+        "marketplaceName": "agent-plugins",
+        "features": [
+          "Runs after Edit, Write and MultiEdit, in the background, so Claude never waits.",
+          "Formats only the lines Claude changed, and only in files git already tracks.",
+          "Uses the repo's own formatter config first. Built-in defaults apply only to new untracked files.",
+          "Never formats folders you list as third-party, such as fork and external."
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/auto-format-agent-plugin/issues",
+        "dataCollected": [
+          {
+            "data": "The path of the file Claude just edited, from the hook input Claude Code passes to the hook.",
+            "purpose": "To find and format that one file."
+          },
+          {
+            "data": "The contents of that file and its git status.",
+            "purpose": "To format only the changed lines of tracked files and to skip ignored files."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "A small list of formatter programs that the operating system refused to run.",
+            "location": "The plugin data folder (CLAUDE_PLUGIN_DATA), or the system temp folder when that is not set."
+          },
+          {
+            "data": "Short-lived lock files and a temporary copy of the file being formatted.",
+            "location": "The system temp folder."
+          }
+        ],
+        "dataSent": [],
+        "retention": "A refused formatter is skipped for one day, then tried again. Lock files and temporary copies are deleted when formatting ends. The refused-formatter list stays in the data folder until you delete it.",
+        "permissions": [
+          {
+            "name": "PostToolUse hook on Edit, Write and MultiEdit (async)",
+            "reason": "Starts the formatter after Claude edits a file, without blocking Claude."
+          },
+          {
+            "name": "Runs local programs",
+            "reason": "Calls git and the formatter that fits the file type. Nothing is downloaded and nothing goes over the network."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ak-build-and-test",
+      "name": "ak-build-and-test",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/build-and-test-agent-plugin",
+      "summary": "Build, test, debug and verify: task-by-task building with per-task review, test-first work, root-cause debugging, the simplest-change ladder, build-and-show-for-approval with a review page, a fresh-context verifier and an async finish advisor.",
+      "path": "plugins/build-and-test-agent-plugin",
+      "homepage": "https://github.com/chirag127/build-and-test-agent-plugin",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
+          { "label": "Install the plugin", "command": "claude plugin install ak-build-and-test@agent-plugins" }
+        ],
+        "notes": "Needs Claude Code 2.1.331 or later. The review page screenshots need Playwright, installed separately."
+      },
+      "details": {
+        "pluginName": "ak-build-and-test",
+        "marketplace": "chirag127/agent-plugins",
+        "marketplaceName": "agent-plugins",
+        "features": [
+          "Builds a multi-task change one task at a time, with a review and a capped fix loop per task.",
+          "Writes one failing test first, then the smallest code that passes it.",
+          "Finds the root cause of a bug with a fast pass or fail loop before fixing it.",
+          "A finish advisor reminds Claude once when a turn changed files but ran no checks."
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/build-and-test-agent-plugin/issues",
+        "dataCollected": [
+          {
+            "data": "The current session transcript, read on your computer when a turn ends.",
+            "purpose": "The finish advisor checks whether the turn changed files without running a check or a verifier."
+          },
+          {
+            "data": "Task notes and fix-loop results that Claude writes while it follows a skill.",
+            "purpose": "To keep a task ledger and to cap fix loops."
+          },
+          {
+            "data": "Screenshots of the pages you are building, when you use build-and-show-for-approval.",
+            "purpose": "To show them on a local review page."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Finish advisor state per session: a reminder count and the last turn id.",
+            "location": "The plugin data folder (CLAUDE_PLUGIN_DATA), in finish-advisor/."
+          },
+          {
+            "data": "Task ledgers and fix-loop state.",
+            "location": "The system temp folder, in ak-build-and-test/."
+          },
+          {
+            "data": "The review page HTML and its screenshots.",
+            "location": "A new folder in the system temp folder, or the folder you pass with --out."
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "A font request from your browser, which includes your IP address and browser details.",
+            "recipient": "Google Fonts (fonts.googleapis.com and fonts.gstatic.com)",
+            "purpose": "The review page loads the Atkinson Hyperlegible font when you open it."
+          }
+        ],
+        "retention": "Nothing is deleted on a schedule. Advisor state stays in the data folder, and ledgers and review pages stay in the temp folder until you or the operating system delete them. With --serve, the review page is served only on 127.0.0.1 while the script runs.",
+        "permissions": [
+          {
+            "name": "Stop hook (async, may wake the session once)",
+            "reason": "Runs the finish advisor after each turn. It only adds a reminder and never blocks."
+          },
+          {
+            "name": "Runs local programs",
+            "reason": "The review page script opens your browser and can start Playwright Chromium to take screenshots."
+          },
+          {
+            "name": "Local web server on 127.0.0.1",
+            "reason": "Only with --serve, to keep the review page open on your own computer."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ak-code-navigation",
+      "name": "ak-code-navigation",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/code-navigation-agent-plugin",
+      "summary": "Code navigation for Claude Code: syntax search, dependency maps and symbol navigation skills, an on-demand step debugger and an AI! / AI? comment watcher.",
+      "path": "plugins/code-navigation-agent-plugin",
+      "homepage": "https://github.com/chirag127/code-navigation-agent-plugin",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
+          { "label": "Install the plugin", "command": "claude plugin install ak-code-navigation@agent-plugins" }
+        ],
+        "notes": "Needs Claude Code 2.1.331 or later. The debugger needs npm install -g @debugmcp/mcp-debugger. The skills use ast-grep, codegraph and Serena, installed separately."
+      },
+      "details": {
+        "pluginName": "ak-code-navigation",
+        "marketplace": "chirag127/agent-plugins",
+        "marketplaceName": "agent-plugins",
+        "features": [
+          "Structural code search and safe rewrites with ast-grep.",
+          "Callers, callees and change impact with the codegraph CLI.",
+          "Symbol navigation and body-level edits with Serena.",
+          "A step debugger (mcp-debugger) that starts only when Claude needs it.",
+          "A background monitor that tells Claude about new AI! (task) and AI? (question) comments in changed files."
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/code-navigation-agent-plugin/issues",
+        "dataCollected": [
+          {
+            "data": "Files that change in the project folder, read on your computer by the comment monitor.",
+            "purpose": "To find new AI! and AI? comments and pass those lines to Claude as notifications."
+          },
+          {
+            "data": "The path of the mcp-debugger CLI, from the debugger_cli option or your npm folder and PATH.",
+            "purpose": "To start the debugger."
+          }
+        ],
+        "dataStored": [],
+        "dataSent": [],
+        "retention": "The plugin itself keeps nothing on disk. The tools it starts (mcp-debugger, codegraph, Serena) keep their own files, such as a code index.",
+        "permissions": [
+          {
+            "name": "MCP server mcp-debugger (local, stdio)",
+            "reason": "Gives Claude step-through debugger tools. The launcher only starts a CLI you installed."
+          },
+          {
+            "name": "Monitor ai-comments",
+            "reason": "Watches the project folder for changed files so Claude sees new AI! and AI? comments."
+          },
+          {
+            "name": "Runs local programs",
+            "reason": "The skills call ast-grep, codegraph and Serena on your code."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ak-memory-and-knowledge",
+      "name": "ak-memory-and-knowledge",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/memory-and-knowledge-agent-plugin",
+      "summary": "One memory system for coding agents: OKF notes, dream lessons, auto-memory, session snapshots, a fact queue and Gemini memory, with one privacy filter, one capture spool and one search.",
+      "path": "plugins/memory-and-knowledge-agent-plugin",
+      "homepage": "https://github.com/chirag127/memory-and-knowledge-agent-plugin",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
+          { "label": "Install the plugin", "command": "claude plugin install ak-memory-and-knowledge@agent-plugins" }
+        ],
+        "notes": "Needs Claude Code 2.1.331 or later. The Gemini store is off until you set the gemini_memory_cli option."
+      },
+      "details": {
+        "pluginName": "ak-memory-and-knowledge",
+        "marketplace": "chirag127/agent-plugins",
+        "marketplaceName": "agent-plugins",
+        "features": [
+          "Keeps the stores you already use, in their own formats: OKF notes, dream lessons and Claude Code auto-memory.",
+          "One privacy filter strips private and harness blocks and screens for secrets before anything is written.",
+          "Snapshots the session before compaction, so you can resume with details the summary dropped.",
+          "One search covers every store. No daemon, no telemetry."
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/memory-and-knowledge-agent-plugin/issues",
+        "dataCollected": [
+          {
+            "data": "Your prompts, and short records of edit and shell tool calls. Tool output is never kept.",
+            "purpose": "To build a compact event spool for lessons and recall."
+          },
+          {
+            "data": "The session transcript, read on your computer before compaction and at session end.",
+            "purpose": "To save a session snapshot and to collect lesson candidates."
+          },
+          {
+            "data": "Facts, decisions and notes you ask Claude to save.",
+            "purpose": "To store them in your memory stores and find them later."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "The event spool, session snapshots and handoff notes, lesson candidates, the fact queue, a search cache and a log file.",
+            "location": "The plugin data folder (CLAUDE_PLUGIN_DATA)."
+          },
+          {
+            "data": "Knowledge notes, decisions and dream lessons.",
+            "location": "The project's okf/ folder, or the folder set in okf_dir."
+          },
+          {
+            "data": "Preferences and corrections.",
+            "location": "Claude Code auto-memory, by default ~/.claude/projects/<project>/memory."
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "Saved facts (preferences, decisions, corrections, work and notes), after the privacy filter.",
+            "recipient": "The Gemini memory CLI you set in gemini_memory_cli. Only when that option is set.",
+            "purpose": "To keep a copy of your facts in Gemini memory and to recall them."
+          },
+          {
+            "data": "A recall request, when you ask for Gemini recall.",
+            "recipient": "Google Gemini, through the Gemini memory CLI and your browser. Only when gemini_memory_cli is set.",
+            "purpose": "To bring back facts Gemini already holds."
+          }
+        ],
+        "retention": "Spool files and session folders not touched for 14 days are deleted. Each session keeps at most 5 snapshots. The search cache rebuilds when deleted. Notes, auto-memory files, lessons and the fact queue stay until you delete them. What Gemini keeps is set by Google.",
+        "permissions": [
+          {
+            "name": "Hooks on UserPromptSubmit, PostToolUse (edits and shell), Stop, PreCompact and SessionEnd (all async)",
+            "reason": "Capture compact events, snapshot before compaction and collect lessons, without blocking Claude."
+          },
+          {
+            "name": "MCP server memory (local, stdio)",
+            "reason": "Gives Claude search, timeline and get tools over every store."
+          },
+          {
+            "name": "Runs a local program",
+            "reason": "Starts the Gemini memory CLI with node, only when you set gemini_memory_cli."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ak-moa",
+      "name": "ak-moa",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/moa-agent-plugin",
+      "summary": "Mixture of Agents: several models plan, critique and debate in parallel, with web search and nested MCP tools; one aggregator merges the advice for Claude.",
+      "path": "plugins/moa-agent-plugin",
+      "homepage": "https://github.com/chirag127/moa-agent-plugin",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
+          { "label": "Install the plugin", "command": "claude plugin install ak-moa@agent-plugins" }
+        ],
+        "notes": "Set base_url, references and aggregator when you enable the plugin. You need an OpenAI-compatible gateway of your own."
+      },
+      "details": {
+        "pluginName": "ak-moa",
+        "marketplace": "chirag127/agent-plugins",
+        "marketplaceName": "agent-plugins",
+        "features": [
+          "Several reference models advise in parallel, each with its own role: planner, critic, devil, researcher or verifier.",
+          "Each reference model can search the web and call tools from other MCP servers you allow.",
+          "One aggregator model merges the advice into one answer for Claude.",
+          "Retries on rate limits, server errors and network errors."
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/moa-agent-plugin/issues",
+        "dataCollected": [
+          {
+            "data": "The task, plan or question Claude passes to the moa tools, with any context Claude adds.",
+            "purpose": "To ask several models for advice on it."
+          },
+          {
+            "data": "The plugin options: base URL, API key, model names, search model and nested MCP config path.",
+            "purpose": "To reach your gateway and choose the models."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Your plugin options. The API key is a sensitive option.",
+            "location": "Claude Code's plugin settings. The plugin writes no files of its own."
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "The task text, model replies and tool results, with your API key as a bearer token.",
+            "recipient": "The OpenAI-compatible gateway at your base_url, and the model providers behind it.",
+            "purpose": "To run the reference models, the web search model and the aggregator."
+          },
+          {
+            "data": "Tool calls the reference models choose to make.",
+            "recipient": "The local MCP servers listed in your mcp_config file. Only when that option is set.",
+            "purpose": "To let the reference models use those tools."
+          }
+        ],
+        "retention": "The plugin keeps nothing on disk. What your gateway, the model providers and the nested MCP servers keep is set by them.",
+        "permissions": [
+          {
+            "name": "MCP server moa (local, stdio)",
+            "reason": "Gives Claude the moa_plan, moa_critique, moa_advise and moa_debate tools."
+          },
+          {
+            "name": "Network access to your base_url",
+            "reason": "Sends requests to the models you configured."
+          },
+          {
+            "name": "Runs local programs",
+            "reason": "Starts the stdio MCP servers named in mcp_config, only when you set it."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ak-parallel-workflows",
+      "name": "ak-parallel-workflows",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/parallel-workflows-agent-plugin",
+      "summary": "Fan-out workflow scripts (token-max, review-diff, audit-repo, fix-until-green, research-fanout, cleanse), a workflow-choosing skill, and a workflow health monitor.",
+      "path": "plugins/parallel-workflows-agent-plugin",
+      "homepage": "https://github.com/chirag127/parallel-workflows-agent-plugin",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
+          { "label": "Install the plugin", "command": "claude plugin install ak-parallel-workflows@agent-plugins" }
+        ],
+        "notes": "Needs Claude Code 2.1.331 or later."
+      },
+      "details": {
+        "pluginName": "ak-parallel-workflows",
+        "marketplace": "chirag127/agent-plugins",
+        "marketplaceName": "agent-plugins",
+        "commands": [
+          { "name": "token-max", "summary": "Work, skeptic checks, a bounded fix round and a tree-merged synthesis." },
+          { "name": "review-diff", "summary": "One reviewer per changed file, skeptic checks and a ranked P0 to P3 review." },
+          { "name": "audit-repo", "summary": "Loop-until-dry repo audit with per-target auditors and a prioritized report." },
+          { "name": "fix-until-green", "summary": "Run a check, fan out per-file fixers, and repeat until green." },
+          { "name": "research-fanout", "summary": "Research angles in parallel and cross-check claims against primary sources." },
+          { "name": "cleanse", "summary": "Sweep dead code, unused exports, stale markers and duplication. Dry run by default." }
+        ],
+        "features": [
+          "Six ready-made workflow scripts that fan work out to many agents at once.",
+          "Shared retry, dedupe and tree-merge helpers inlined into every script.",
+          "A health check that finds agents idle for 15 minutes or more.",
+          "A monitor that tails workflow health alerts while find-stuck-workflows runs."
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/parallel-workflows-agent-plugin/issues",
+        "dataCollected": [
+          {
+            "data": "Claude Code session and subagent transcripts, read on your computer from ~/.claude/projects (or CLAUDE_CONFIG_DIR).",
+            "purpose": "To find stuck agents, wait loops and empty results."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "A watchdog log and the latest health report.",
+            "location": "The plugin data folder (CLAUDE_PLUGIN_DATA), the system temp folder, or the folder passed with --log-dir."
+          }
+        ],
+        "dataSent": [],
+        "retention": "The log and report stay until you delete them. Each run replaces the report.",
+        "permissions": [
+          {
+            "name": "Monitor workflow-log-tail",
+            "reason": "Starts only when you use the find-stuck-workflows skill, to show health alerts."
+          },
+          {
+            "name": "Workflow scripts",
+            "reason": "Run in Claude Code's Workflow tool and start agents on your account's model."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ak-ui-clear-paper",
+      "name": "ak-ui-clear-paper",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/ui-clear-paper-agent-plugin",
+      "summary": "Clear Paper light theme for shadcn/ui, Starlight, Basecoat and ECharts, a WCAG 2.2 AA audit (24px targets, focus ring, reduced motion, width matrix, 320px walk), MV3 extension patterns and a ui-styler agent.",
+      "path": "plugins/ui-clear-paper-agent-plugin",
+      "homepage": "https://github.com/chirag127/ui-clear-paper-agent-plugin",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
+          { "label": "Install the plugin", "command": "claude plugin install ak-ui-clear-paper@agent-plugins" }
+        ],
+        "notes": "Needs Claude Code 2.1.331 or later. The audit needs Playwright and @axe-core/playwright, installed once into the plugin data folder."
+      },
+      "details": {
+        "pluginName": "ak-ui-clear-paper",
+        "marketplace": "chirag127/agent-plugins",
+        "marketplaceName": "agent-plugins",
+        "features": [
+          "One light theme with tested colour pairs for shadcn/ui, Astro Starlight, Basecoat and ECharts.",
+          "An accessibility audit with axe, target sizes, focus checks, a width matrix and a 320px walk.",
+          "Patterns for Manifest V3 browser extensions.",
+          "A ui-styler agent that applies the theme to your styles."
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/ui-clear-paper-agent-plugin/issues",
+        "dataCollected": [
+          {
+            "data": "The pages or URLs you ask the audit to check.",
+            "purpose": "To load them in a local browser and test them."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "The summary of the last audit run.",
+            "location": "last-audit.json in the plugin data folder, or a backup folder when that cannot be written."
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "Normal browser requests for the pages you audit.",
+            "recipient": "The sites that serve those pages.",
+            "purpose": "To load the pages for the audit."
+          },
+          {
+            "data": "Requests for the Clear Paper theme files, from pages that link them.",
+            "recipient": "jsDelivr (cdn.jsdelivr.net), when no local Clear Paper checkout is set.",
+            "purpose": "To load the theme CSS in the pages you build."
+          }
+        ],
+        "retention": "Each audit run replaces last-audit.json. It stays until you delete it.",
+        "permissions": [
+          {
+            "name": "Runs local programs",
+            "reason": "The audit starts Playwright Chromium to load and test pages."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ak-web-research",
+      "name": "ak-web-research",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/web-research-agent-plugin",
+      "summary": "Cited web research for coding agents: a background researcher, a spec miner, Sonar search tiers with primary-source checks, and library docs lookup (Context7, gh, official pages).",
+      "path": "plugins/web-research-agent-plugin",
+      "homepage": "https://github.com/chirag127/web-research-agent-plugin",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
+          { "label": "Install the plugin", "command": "claude plugin install ak-web-research@agent-plugins" }
+        ],
+        "notes": "Needs Claude Code 2.1.331 or later. A Sonar MCP server and the GitHub CLI are optional."
+      },
+      "details": {
+        "pluginName": "ak-web-research",
+        "marketplace": "chirag127/agent-plugins",
+        "marketplaceName": "agent-plugins",
+        "features": [
+          "Every claim gets a source and an evidence tag: VERIFIED, LIKELY or GUESS.",
+          "Routes each lookup: Context7 for library docs, gh for one repo, the official page for prices and limits, Sonar for broad questions.",
+          "A background researcher with no file-write or shell tools.",
+          "A spec miner that writes the behavior code enforces into OpenSpec files."
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/web-research-agent-plugin/issues",
+        "dataCollected": [
+          {
+            "data": "The library names and questions Claude looks up.",
+            "purpose": "To find current docs and facts."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Spec files, only when you ask the spec-miner agent for them.",
+            "location": "openspec/specs/ in your repo."
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "Library names and doc queries.",
+            "recipient": "Context7 (mcp.context7.com), the bundled remote MCP server.",
+            "purpose": "To fetch current library documentation."
+          },
+          {
+            "data": "Search queries.",
+            "recipient": "Search and docs servers you installed yourself, such as a Sonar MCP server. The plugin does not bundle them.",
+            "purpose": "To answer broad web questions."
+          }
+        ],
+        "retention": "The plugin keeps nothing on disk besides spec files you ask for. What Context7 and your search servers keep is set by them.",
+        "permissions": [
+          {
+            "name": "MCP server context7 (remote, http)",
+            "reason": "Gives Claude library docs lookup tools."
+          },
+          {
+            "name": "researcher agent inherits your MCP tools",
+            "reason": "So it can use any search or docs server you have. It denies Write, Edit, Bash and PowerShell."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ak-gen",
+      "name": "ak-gen",
+      "type": "cli",
+      "repoUrl": "https://github.com/chirag127/agent-plugins",
+      "summary": "One source, many agents: reads a plugin in Claude Code layout and writes a folder for OpenCode, Antigravity CLI, Codex, Kilo, Copilot CLI and skills-only agents into the plugin's dist/ folder.",
+      "path": "tools/generator",
+      "license": "MIT",
+      "install": {
+        "commands": [
+          { "label": "Get the marketplace repo", "command": "git clone --recurse-submodules https://github.com/chirag127/agent-plugins.git" },
+          { "label": "Install dependencies", "command": "npm install" }
+        ],
+        "notes": "Runs from the agent-plugins repo root with Node.js 24.2 or later. There is no build step."
+      },
+      "details": {
+        "requirements": ["Node.js 24.2 or later", "Git"],
+        "features": [
+          "Every hook stays async. Targets with no async hook model drop the hook and log it.",
+          "A setting value is never written. Options become environment variable references.",
+          "All output is scanned for keys, tokens and home paths before anything is written.",
+          "capability-matrix.json lists what each target cannot express, and why."
+        ],
+        "commands": [
+          {
+            "name": "gen",
+            "summary": "Write dist/ for one or more plugins.",
+            "usage": "node tools/generator/src/cli.ts gen <pluginDir...> [--targets a,b] [--check] [--strict-async]",
+            "options": [
+              { "flag": "--targets <a,b>", "description": "Build only these targets." },
+              { "flag": "--check", "description": "Write nothing. Exit 1 when dist/ is out of date." },
+              { "flag": "--strict-async", "description": "Fail on any hook that is not async." }
+            ],
+            "examples": [
+              { "command": "node tools/generator/src/cli.ts gen plugins/moa-agent-plugin", "description": "Build every target for one plugin." }
+            ]
+          },
+          {
+            "name": "all",
+            "summary": "Write dist/ for every plugin under plugins/.",
+            "usage": "node tools/generator/src/cli.ts all [--root <marketplace>] [--check] [--strict-async]",
+            "options": [
+              { "flag": "--root <marketplace>", "description": "Marketplace folder to read plugins from." },
+              { "flag": "--check", "description": "Write nothing. Exit 1 when any dist/ is out of date." },
+              { "flag": "--strict-async", "description": "Fail on any hook that is not async." }
+            ]
+          },
+          {
+            "name": "matrix",
+            "summary": "Rewrite the static capability-matrix.json.",
+            "usage": "node tools/generator/src/cli.ts matrix [--check]",
+            "options": [{ "flag": "--check", "description": "Write nothing. Exit 1 when the matrix is out of date." }]
+          }
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/agent-plugins/issues",
+        "dataCollected": [
+          {
+            "data": "The plugin files you point it at: plugin.json, skills, agents, hooks, MCP and LSP config, and workflows.",
+            "purpose": "To build the other agent formats."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Generated files for each target agent.",
+            "location": "The plugin's dist/ folder, and capability-matrix.json in tools/generator."
+          }
+        ],
+        "dataSent": [],
+        "retention": "Each run replaces dist/. Nothing else is kept.",
+        "permissions": [
+          {
+            "name": "Reads and writes files",
+            "reason": "Reads the plugin folder and rewrites its dist/ folder. It uses no network."
+          }
+        ]
+      }
+    }
+  ]
+}

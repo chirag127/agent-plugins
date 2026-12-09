@@ -1,0 +1,31 @@
+# Build the combined project site with chirag127/project-pages and deploy it to
+# Cloudflare Pages at https://agent-plugins.pages.dev.
+# Secrets and setup: docs/deploy.md in chirag127/project-pages.
+name: Project site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/site.config.json
+      - plugins/**
+      - tools/generator/**
+      - .github/workflows/site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  site:
+    uses: chirag127/project-pages/.github/workflows/deploy-site.yml@main
+    with:
+      project-name: agent-plugins
+      config: site/site.config.json
+      production-branch: main
+      # The plugin pages read skills, agents, hooks and changelogs from each submodule.
+      submodules: recursive
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

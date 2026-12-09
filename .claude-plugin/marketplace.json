@@ -1,12 +1,119 @@
 {
   "name": "agent-plugins",
-  "owner": { "name": "chirag127", "url": "https://github.com/chirag127" },
-  "metadata": { "description": "ak-* plugins for Claude Code and other coding agents." },
+  "owner": {
+    "name": "chirag127",
+    "url": "https://github.com/chirag127"
+  },
+  "metadata": {
+    "description": "ak-* plugins for Claude Code and other coding agents."
+  },
   "plugins": [
     {
       "name": "ak-moa",
       "description": "Mixture of Agents: several models plan, critique and debate with web search and nested MCP tools; one aggregator merges the advice.",
-      "source": { "source": "github", "repo": "chirag127/moa-agent-plugin" },
+      "source": {
+        "source": "github",
+        "repo": "chirag127/moa-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-grill",
+      "description": "Decision interviews: ask each round's whole decision frontier with a recommended answer, log rulings for calls with a default, and record dated decisions in okf/.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/grill-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-parallel-workflows",
+      "description": "Fan-out workflow scripts (token-max, review-diff, audit-repo, fix-until-green, research-fanout, cleanse), workflow-choosing skill, and workflow health monitor.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/parallel-workflows-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-code-review",
+      "description": "Evidence-first code review: a read-only reviewer agent, a review-code-changes skill with P0-P3 ranking, parallel Standards and Spec axes and 11 language checklists, and a track-tech-debt-markers skill that lists shortcut markers.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/code-review-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-auto-format",
+      "description": "Async PostToolUse range formatter for Claude Code. Formats only edited lines of tracked files and skips gitignored and third-party directories.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/auto-format-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-web-research",
+      "description": "Cited web research for coding agents: a background researcher, a spec miner, Sonar search tiers with primary-source checks, and library docs lookup (Context7, gh, official pages).",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/web-research-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-ui-clear-paper",
+      "description": "Clear Paper WCAG 2.2 AAA theme lock, accessibility audit (axe AAA, 48px targets, SC 2.4.13 focus, APCA Lc>=75, width matrix, 320px walk), browser-extension patterns and ui-styler agent.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/ui-clear-paper-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-browser-automation",
+      "description": "Browser work with playwright-cli: attach to your own Edge or Chrome profile, run a 2-3 round screenshot check against Clear Paper rules, then detach and leave your tabs open.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/browser-automation-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-code-navigation",
+      "description": "Code navigation for Claude Code: syntax search, dependency maps and symbol navigation skills, LSP servers for TypeScript, Python, Go and Rust, an on-demand step debugger and an AI! / AI? comment watcher.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/code-navigation-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-build-and-test",
+      "description": "Build, test, debug and verify: task-by-task building with per-task review, test-first work, root-cause debugging, the simplest-change ladder, a fresh-context verifier and an async finish advisor.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/build-and-test-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-memory-and-knowledge",
+      "description": "One memory system for coding agents: OKF notes, dream lessons, auto-memory, session snapshots, a fact queue and Gemini memory, with one privacy filter, one capture spool and one search.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/memory-and-knowledge-agent-plugin"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ak-plugin-builder",
+      "description": "Build Claude Code plugins: scaffold one from a tested skeleton, with a job name and verb-first skills, then release it through one ordered gate.",
+      "source": {
+        "source": "github",
+        "repo": "chirag127/plugin-builder-agent-plugin"
+      },
       "category": "development"
     }
   ]

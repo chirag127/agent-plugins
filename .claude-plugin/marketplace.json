@@ -18,29 +18,11 @@
       "category": "development"
     },
     {
-      "name": "ak-grill",
-      "description": "Decision interviews: ask each round's whole decision frontier with a recommended answer, log rulings for calls with a default, and record dated decisions in okf/.",
-      "source": {
-        "source": "github",
-        "repo": "chirag127/grill-agent-plugin"
-      },
-      "category": "development"
-    },
-    {
       "name": "ak-parallel-workflows",
       "description": "Fan-out workflow scripts (token-max, review-diff, audit-repo, fix-until-green, research-fanout, cleanse), workflow-choosing skill, and workflow health monitor.",
       "source": {
         "source": "github",
         "repo": "chirag127/parallel-workflows-agent-plugin"
-      },
-      "category": "development"
-    },
-    {
-      "name": "ak-code-review",
-      "description": "Evidence-first code review: a read-only reviewer agent, a review-code-changes skill with P0-P3 ranking, parallel Standards and Spec axes and 11 language checklists, and a track-tech-debt-markers skill that lists shortcut markers.",
-      "source": {
-        "source": "github",
-        "repo": "chirag127/code-review-agent-plugin"
       },
       "category": "development"
     },
@@ -72,15 +54,6 @@
       "category": "development"
     },
     {
-      "name": "ak-browser-automation",
-      "description": "Browser work with playwright-cli: attach to your own Edge or Chrome profile, run a 2-3 round screenshot check against Clear Paper rules, then detach and leave your tabs open.",
-      "source": {
-        "source": "github",
-        "repo": "chirag127/browser-automation-agent-plugin"
-      },
-      "category": "development"
-    },
-    {
       "name": "ak-code-navigation",
       "description": "Code navigation for Claude Code: syntax search, dependency maps and symbol navigation skills, LSP servers for TypeScript, Python, Go and Rust, an on-demand step debugger and an AI! / AI? comment watcher.",
       "source": {
@@ -104,15 +77,6 @@
       "source": {
         "source": "github",
         "repo": "chirag127/memory-and-knowledge-agent-plugin"
-      },
-      "category": "development"
-    },
-    {
-      "name": "ak-plugin-builder",
-      "description": "Build Claude Code plugins: scaffold one from a tested skeleton, with a job name and verb-first skills, then release it through one ordered gate.",
-      "source": {
-        "source": "github",
-        "repo": "chirag127/plugin-builder-agent-plugin"
       },
       "category": "development"
     }

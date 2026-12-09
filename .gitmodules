@@ -1,15 +1,9 @@
 [submodule "plugins/moa-agent-plugin"]
 	path = plugins/moa-agent-plugin
 	url = https://github.com/chirag127/moa-agent-plugin.git
-[submodule "plugins/grill-agent-plugin"]
-	path = plugins/grill-agent-plugin
-	url = https://github.com/chirag127/grill-agent-plugin.git
 [submodule "plugins/parallel-workflows-agent-plugin"]
 	path = plugins/parallel-workflows-agent-plugin
 	url = https://github.com/chirag127/parallel-workflows-agent-plugin.git
-[submodule "plugins/code-review-agent-plugin"]
-	path = plugins/code-review-agent-plugin
-	url = https://github.com/chirag127/code-review-agent-plugin.git
 [submodule "plugins/auto-format-agent-plugin"]
 	path = plugins/auto-format-agent-plugin
 	url = https://github.com/chirag127/auto-format-agent-plugin.git
@@ -19,9 +13,6 @@
 [submodule "plugins/ui-clear-paper-agent-plugin"]
 	path = plugins/ui-clear-paper-agent-plugin
 	url = https://github.com/chirag127/ui-clear-paper-agent-plugin.git
-[submodule "plugins/browser-automation-agent-plugin"]
-	path = plugins/browser-automation-agent-plugin
-	url = https://github.com/chirag127/browser-automation-agent-plugin.git
 [submodule "plugins/code-navigation-agent-plugin"]
 	path = plugins/code-navigation-agent-plugin
 	url = https://github.com/chirag127/code-navigation-agent-plugin.git
@@ -31,6 +22,3 @@
 [submodule "plugins/memory-and-knowledge-agent-plugin"]
 	path = plugins/memory-and-knowledge-agent-plugin
 	url = https://github.com/chirag127/memory-and-knowledge-agent-plugin.git
-[submodule "plugins/plugin-builder-agent-plugin"]
-	path = plugins/plugin-builder-agent-plugin
-	url = https://github.com/chirag127/plugin-builder-agent-plugin.git

@@ -70,8 +70,9 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
-          workingDirectory: site
-          command: pages deploy out --project-name=agent-plugins --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }}
+          # Install wrangler with npm at the repo root: pnpm 12 in site/ refuses unapproved build scripts.
+          packageManager: npm
+          command: pages deploy site/out --project-name=agent-plugins --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }}
           gitHubToken: ${{ github.token }}
 
       - name: Summary

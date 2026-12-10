@@ -1,0 +1,46 @@
+{
+  "name": "agent-plugins-site",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Project site for the agent-plugins marketplace: Next.js 16 static export with Fumadocs content and the oriz-kit shell.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.28.0",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "prepare:content": "node scripts/prepare.ts",
+    "dev": "node scripts/prepare.ts && next dev --webpack",
+    "build": "node scripts/prepare.ts && next build --webpack && pagefind --site out --output-subdir pagefind && node scripts/postbuild.ts",
+    "typecheck": "node scripts/prepare.ts && tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "check:budget": "node scripts/check-budget.ts",
+    "preview": "node scripts/serve-out.ts"
+  },
+  "dependencies": {
+    "@chirag127/layout": "file:./vendor/chirag127-layout-0.1.0.tgz",
+    "fumadocs-core": "16.20.2",
+    "fumadocs-mdx": "16.1.0",
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/typography": "0.5.20",
+    "@types/mdx": "2.0.14",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "pagefind": "1.6.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

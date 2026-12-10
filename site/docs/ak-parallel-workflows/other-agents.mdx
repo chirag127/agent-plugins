@@ -1,0 +1,147 @@
+---
+title: "Other coding agents"
+description: "How to use ak-parallel-workflows outside Claude Code, built by ak-gen."
+---
+
+import { Aside, Badge, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+ak-parallel-workflows is written once, in Claude Code layout. The ak-gen generator in the agent-plugins repo builds a folder for each other agent. This page comes from a run of ak-gen on version 0.3.0.
+
+Agents that get a useful part of it: OpenCode, Antigravity CLI, Codex, Kilo, Copilot CLI, Skills only.
+
+## Build the folders
+
+<Steps>
+
+1. Get the marketplace repo with its plugins:
+
+   ```sh
+   git clone --recurse-submodules https://github.com/chirag127/agent-plugins.git
+   cd agent-plugins
+   ```
+
+2. Install the dependencies. You need Node.js 24.2 or later.
+
+   ```sh
+   npm install
+   ```
+
+3. Build every target for this plugin. It writes `plugins/parallel-workflows-agent-plugin/dist/`.
+
+   ```sh
+   npm run gen -- gen plugins/parallel-workflows-agent-plugin
+   ```
+
+</Steps>
+
+## Install it in your agent
+
+<Tabs syncKey="agent-target">
+
+<TabItem label="OpenCode">
+
+Tier: full. Output format: <Badge text="LIKELY" variant="caution" />
+
+It gets 3 skills, in 21 files under `plugins/parallel-workflows-agent-plugin/dist/opencode/`.
+
+Install the OpenCode output into a project folder:
+
+```sh
+npm run gen -- install --project <dir> plugins/parallel-workflows-agent-plugin
+```
+
+Add `--with-mcp` to also merge the MCP servers into `<dir>/.opencode/opencode.json`.
+
+Left out for this agent:
+
+- All monitors.
+- All workflow scripts.
+
+</TabItem>
+
+<TabItem label="Antigravity CLI">
+
+Tier: full. Output format: <Badge text="VERIFIED" variant="success" />
+
+It gets 3 skills, in 19 files under `plugins/parallel-workflows-agent-plugin/dist/agy/`.
+
+How to install: Run agy plugin validate dist/agy --strict, then install the folder with agy plugin install \[GUESS for local paths\].
+
+Left out for this agent:
+
+- All monitors.
+- All workflow scripts.
+
+</TabItem>
+
+<TabItem label="Codex">
+
+Tier: core. Output format: <Badge text="LIKELY" variant="caution" />
+
+It gets 3 skills, in 19 files under `plugins/parallel-workflows-agent-plugin/dist/codex/`.
+
+How to install: Add dist/codex as a Codex plugin from a marketplace (codex plugin marketplace add) \[GUESS\].
+
+Left out for this agent:
+
+- All monitors.
+- All workflow scripts.
+
+</TabItem>
+
+<TabItem label="Kilo">
+
+Tier: core. Output format: <Badge text="LIKELY" variant="caution" />
+
+It gets 3 skills, in 18 files under `plugins/parallel-workflows-agent-plugin/dist/kilo/`.
+
+How to install: Copy dist/kilo into the project root. Merge .kilo/kilo.json with your own config.
+
+Left out for this agent:
+
+- All monitors.
+- All workflow scripts.
+
+</TabItem>
+
+<TabItem label="Copilot CLI">
+
+Tier: core. Output format: <Badge text="LIKELY" variant="caution" />
+
+It gets 3 skills, in 19 files under `plugins/parallel-workflows-agent-plugin/dist/copilot/`.
+
+How to install: Load dist/copilot with copilot --plugin-dir, or install it from the repository subfolder \[LIKELY\].
+
+Left out for this agent:
+
+- All monitors.
+- All workflow scripts.
+
+</TabItem>
+
+<TabItem label="Skills only">
+
+Tier: skills-only. Output format: <Badge text="VERIFIED" variant="success" />
+
+It gets 3 skills, in 11 files under `plugins/parallel-workflows-agent-plugin/dist/skills/`.
+
+How to install: Copy each folder in dist/skills into ~/.agents/skills/ (Cursor, Hermes, Kiro, Qoder and other Agent Skills tools).
+
+Left out for this agent:
+
+- All monitors.
+- All workflow scripts.
+- skills, fan-out-parallel-agents: plugin files: The skill points at plugin files, which are not copied in the skills-only target. (VERIFIED)
+- skills, find-stuck-workflows: plugin files: The skill points at plugin files, which are not copied in the skills-only target. (VERIFIED)
+
+</TabItem>
+
+</Tabs>
+
+## What the status tags mean
+
+- VERIFIED: checked in official docs, source code or a real validator run.
+- LIKELY: matches the docs, but not yet tested in that agent.
+- GUESS: not confirmed. Check it in your agent before you rely on it.
+
+Every hook stays async. A target with no async hook model drops the hook. The full list of what each target can take is in [capability-matrix.json](https://github.com/chirag127/agent-plugins/blob/main/tools/generator/capability-matrix.json).

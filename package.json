@@ -17,7 +17,8 @@
     "ci:validate": "node ci/validate-all.ts",
     "ci:eval": "node ci/eval-all.ts",
     "ci:regen": "node ci/regen-check.ts",
-    "ci:sanitize": "node ci/sanitize-gate.ts"
+    "ci:sanitize": "node ci/sanitize-gate.ts",
+    "site:pages": "node tools/site/agent-pages.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

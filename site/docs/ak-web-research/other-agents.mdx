@@ -1,0 +1,146 @@
+---
+title: "Other coding agents"
+description: "How to use ak-web-research outside Claude Code, built by ak-gen."
+---
+
+import { Aside, Badge, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+ak-web-research is written once, in Claude Code layout. The ak-gen generator in the agent-plugins repo builds a folder for each other agent. This page comes from a run of ak-gen on version 0.4.0.
+
+Agents that get a useful part of it: OpenCode, Antigravity CLI, Codex, Kilo, Copilot CLI, Skills only.
+
+## Build the folders
+
+<Steps>
+
+1. Get the marketplace repo with its plugins:
+
+   ```sh
+   git clone --recurse-submodules https://github.com/chirag127/agent-plugins.git
+   cd agent-plugins
+   ```
+
+2. Install the dependencies. You need Node.js 24.2 or later.
+
+   ```sh
+   npm install
+   ```
+
+3. Build every target for this plugin. It writes `plugins/web-research-agent-plugin/dist/`.
+
+   ```sh
+   npm run gen -- gen plugins/web-research-agent-plugin
+   ```
+
+</Steps>
+
+## Install it in your agent
+
+<Tabs syncKey="agent-target">
+
+<TabItem label="OpenCode">
+
+Tier: full. Output format: <Badge text="LIKELY" variant="caution" />
+
+It gets 2 skills, 2 agents, 1 MCP server, in 13 files under `plugins/web-research-agent-plugin/dist/opencode/`.
+
+Install the OpenCode output into a project folder:
+
+```sh
+npm run gen -- install --project <dir> plugins/web-research-agent-plugin
+```
+
+Add `--with-mcp` to also merge the MCP servers into `<dir>/.opencode/opencode.json`.
+
+Left out for this agent:
+
+- agents, researcher: model: OpenCode needs provider/model, not a Claude alias; the agent uses the session model. (VERIFIED)
+- agents, spec-miner: model: OpenCode needs provider/model, not a Claude alias; the agent uses the session model. (VERIFIED)
+
+</TabItem>
+
+<TabItem label="Antigravity CLI">
+
+Tier: full. Output format: <Badge text="VERIFIED" variant="success" />
+
+It gets 2 skills, 2 agents, 1 MCP server, in 12 files under `plugins/web-research-agent-plugin/dist/agy/`.
+
+How to install: Run agy plugin validate dist/agy --strict, then install the folder with agy plugin install \[GUESS for local paths\].
+
+Left out for this agent:
+
+- agents, researcher: model: Claude model aliases are not valid Antigravity model tiers. (VERIFIED)
+- agents, researcher: color: Agent color is not mapped. (GUESS)
+- agents, spec-miner: model: Claude model aliases are not valid Antigravity model tiers. (VERIFIED)
+- agents, spec-miner: color: Agent color is not mapped. (GUESS)
+
+</TabItem>
+
+<TabItem label="Codex">
+
+Tier: core. Output format: <Badge text="LIKELY" variant="caution" />
+
+It gets 2 skills, 1 MCP server, in 10 files under `plugins/web-research-agent-plugin/dist/codex/`.
+
+How to install: Add dist/codex as a Codex plugin from a marketplace (codex plugin marketplace add) \[GUESS\].
+
+Left out for this agent:
+
+- All agents.
+- mcpServers, context7: http: Remote server entry shape is unverified. (GUESS)
+
+</TabItem>
+
+<TabItem label="Kilo">
+
+Tier: core. Output format: <Badge text="LIKELY" variant="caution" />
+
+It gets 2 skills, 1 MCP server, in 9 files under `plugins/web-research-agent-plugin/dist/kilo/`.
+
+How to install: Copy dist/kilo into the project root. Merge .kilo/kilo.json with your own config.
+
+Left out for this agent:
+
+- All agents.
+
+</TabItem>
+
+<TabItem label="Copilot CLI">
+
+Tier: core. Output format: <Badge text="LIKELY" variant="caution" />
+
+It gets 2 skills, 1 MCP server, in 10 files under `plugins/web-research-agent-plugin/dist/copilot/`.
+
+How to install: Load dist/copilot with copilot --plugin-dir, or install it from the repository subfolder \[LIKELY\].
+
+Left out for this agent:
+
+- All agents.
+- mcpServers, context7: http: Remote server entry shape is unverified. (GUESS)
+
+</TabItem>
+
+<TabItem label="Skills only">
+
+Tier: skills-only. Output format: <Badge text="VERIFIED" variant="success" />
+
+It gets 2 skills, in 6 files under `plugins/web-research-agent-plugin/dist/skills/`.
+
+How to install: Copy each folder in dist/skills into ~/.agents/skills/ (Cursor, Hermes, Kiro, Qoder and other Agent Skills tools).
+
+Left out for this agent:
+
+- All agents.
+- All MCP servers.
+
+</TabItem>
+
+</Tabs>
+
+## What the status tags mean
+
+- VERIFIED: checked in official docs, source code or a real validator run.
+- LIKELY: matches the docs, but not yet tested in that agent.
+- GUESS: not confirmed. Check it in your agent before you rely on it.
+
+Every hook stays async. A target with no async hook model drops the hook. The full list of what each target can take is in [capability-matrix.json](https://github.com/chirag127/agent-plugins/blob/main/tools/generator/capability-matrix.json).

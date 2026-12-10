@@ -18,8 +18,14 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
-          { "label": "Install the plugin", "command": "claude plugin install ak-auto-format@agent-plugins" }
+          {
+            "label": "Add the marketplace",
+            "command": "claude plugin marketplace add chirag127/agent-plugins"
+          },
+          {
+            "label": "Install the plugin",
+            "command": "claude plugin install ak-auto-format@agent-plugins"
+          }
         ],
         "notes": "Needs Claude Code 2.1.331 or later and Node.js. The formatters themselves (Biome, Prettier, Ruff, gofumpt, rustfmt, shfmt, Taplo, markdownlint) are installed separately."
       },
@@ -32,8 +38,13 @@
           "Formats only the lines Claude changed, and only in files git already tracks.",
           "Uses the repo's own formatter config first. Built-in defaults apply only to new untracked files.",
           "Never formats folders you list as third-party, such as fork and external."
+        ],
+        "worksWith": [
+          "OpenCode",
+          "Antigravity CLI"
         ]
       },
+      "docsDir": "site/docs/ak-auto-format",
       "legal": {
         "lastUpdated": "2026-12-09",
         "contact": "https://github.com/chirag127/auto-format-agent-plugin/issues",
@@ -82,8 +93,14 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
-          { "label": "Install the plugin", "command": "claude plugin install ak-build-and-test@agent-plugins" }
+          {
+            "label": "Add the marketplace",
+            "command": "claude plugin marketplace add chirag127/agent-plugins"
+          },
+          {
+            "label": "Install the plugin",
+            "command": "claude plugin install ak-build-and-test@agent-plugins"
+          }
         ],
         "notes": "Needs Claude Code 2.1.331 or later. The review page screenshots need Playwright, installed separately."
       },
@@ -96,8 +113,17 @@
           "Writes one failing test first, then the smallest code that passes it.",
           "Finds the root cause of a bug with a fast pass or fail loop before fixing it.",
           "A finish advisor reminds Claude once when a turn changed files but ran no checks."
+        ],
+        "worksWith": [
+          "OpenCode",
+          "Antigravity CLI",
+          "Codex",
+          "Kilo",
+          "Copilot CLI",
+          "Agent Skills tools (skills only)"
         ]
       },
+      "docsDir": "site/docs/ak-build-and-test",
       "legal": {
         "lastUpdated": "2026-12-09",
         "contact": "https://github.com/chirag127/build-and-test-agent-plugin/issues",
@@ -164,8 +190,14 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
-          { "label": "Install the plugin", "command": "claude plugin install ak-code-navigation@agent-plugins" }
+          {
+            "label": "Add the marketplace",
+            "command": "claude plugin marketplace add chirag127/agent-plugins"
+          },
+          {
+            "label": "Install the plugin",
+            "command": "claude plugin install ak-code-navigation@agent-plugins"
+          }
         ],
         "notes": "Needs Claude Code 2.1.331 or later. The debugger needs npm install -g @debugmcp/mcp-debugger. The skills use ast-grep, codegraph and Serena, installed separately."
       },
@@ -179,8 +211,17 @@
           "Symbol navigation and body-level edits with Serena.",
           "A step debugger (mcp-debugger) that starts only when Claude needs it.",
           "A background monitor that tells Claude about new AI! (task) and AI? (question) comments in changed files."
+        ],
+        "worksWith": [
+          "OpenCode",
+          "Antigravity CLI",
+          "Codex",
+          "Kilo",
+          "Copilot CLI",
+          "Agent Skills tools (skills only)"
         ]
       },
+      "docsDir": "site/docs/ak-code-navigation",
       "legal": {
         "lastUpdated": "2026-12-09",
         "contact": "https://github.com/chirag127/code-navigation-agent-plugin/issues",
@@ -224,8 +265,14 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
-          { "label": "Install the plugin", "command": "claude plugin install ak-memory-and-knowledge@agent-plugins" }
+          {
+            "label": "Add the marketplace",
+            "command": "claude plugin marketplace add chirag127/agent-plugins"
+          },
+          {
+            "label": "Install the plugin",
+            "command": "claude plugin install ak-memory-and-knowledge@agent-plugins"
+          }
         ],
         "notes": "Needs Claude Code 2.1.331 or later. The Gemini store is off until you set the gemini_memory_cli option."
       },
@@ -238,8 +285,17 @@
           "One privacy filter strips private and harness blocks and screens for secrets before anything is written.",
           "Snapshots the session before compaction, so you can resume with details the summary dropped.",
           "One search covers every store. No daemon, no telemetry."
+        ],
+        "worksWith": [
+          "OpenCode",
+          "Antigravity CLI",
+          "Codex",
+          "Kilo",
+          "Copilot CLI",
+          "Agent Skills tools (skills only)"
         ]
       },
+      "docsDir": "site/docs/ak-memory-and-knowledge",
       "legal": {
         "lastUpdated": "2026-12-09",
         "contact": "https://github.com/chirag127/memory-and-knowledge-agent-plugin/issues",
@@ -311,8 +367,14 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
-          { "label": "Install the plugin", "command": "claude plugin install ak-moa@agent-plugins" }
+          {
+            "label": "Add the marketplace",
+            "command": "claude plugin marketplace add chirag127/agent-plugins"
+          },
+          {
+            "label": "Install the plugin",
+            "command": "claude plugin install ak-moa@agent-plugins"
+          }
         ],
         "notes": "Set base_url, references and aggregator when you enable the plugin. You need an OpenAI-compatible gateway of your own."
       },
@@ -325,8 +387,17 @@
           "Each reference model can search the web and call tools from other MCP servers you allow.",
           "One aggregator model merges the advice into one answer for Claude.",
           "Retries on rate limits, server errors and network errors."
+        ],
+        "worksWith": [
+          "OpenCode",
+          "Antigravity CLI",
+          "Codex",
+          "Kilo",
+          "Copilot CLI",
+          "Agent Skills tools (skills only)"
         ]
       },
+      "docsDir": "site/docs/ak-moa",
       "legal": {
         "lastUpdated": "2026-12-09",
         "contact": "https://github.com/chirag127/moa-agent-plugin/issues",
@@ -386,8 +457,14 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
-          { "label": "Install the plugin", "command": "claude plugin install ak-parallel-workflows@agent-plugins" }
+          {
+            "label": "Add the marketplace",
+            "command": "claude plugin marketplace add chirag127/agent-plugins"
+          },
+          {
+            "label": "Install the plugin",
+            "command": "claude plugin install ak-parallel-workflows@agent-plugins"
+          }
         ],
         "notes": "Needs Claude Code 2.1.331 or later."
       },
@@ -396,20 +473,47 @@
         "marketplace": "chirag127/agent-plugins",
         "marketplaceName": "agent-plugins",
         "commands": [
-          { "name": "token-max", "summary": "Work, skeptic checks, a bounded fix round and a tree-merged synthesis." },
-          { "name": "review-diff", "summary": "One reviewer per changed file, skeptic checks and a ranked P0 to P3 review." },
-          { "name": "audit-repo", "summary": "Loop-until-dry repo audit with per-target auditors and a prioritized report." },
-          { "name": "fix-until-green", "summary": "Run a check, fan out per-file fixers, and repeat until green." },
-          { "name": "research-fanout", "summary": "Research angles in parallel and cross-check claims against primary sources." },
-          { "name": "cleanse", "summary": "Sweep dead code, unused exports, stale markers and duplication. Dry run by default." }
+          {
+            "name": "token-max",
+            "summary": "Work, skeptic checks, a bounded fix round and a tree-merged synthesis."
+          },
+          {
+            "name": "review-diff",
+            "summary": "One reviewer per changed file, skeptic checks and a ranked P0 to P3 review."
+          },
+          {
+            "name": "audit-repo",
+            "summary": "Loop-until-dry repo audit with per-target auditors and a prioritized report."
+          },
+          {
+            "name": "fix-until-green",
+            "summary": "Run a check, fan out per-file fixers, and repeat until green."
+          },
+          {
+            "name": "research-fanout",
+            "summary": "Research angles in parallel and cross-check claims against primary sources."
+          },
+          {
+            "name": "cleanse",
+            "summary": "Sweep dead code, unused exports, stale markers and duplication. Dry run by default."
+          }
         ],
         "features": [
           "Six ready-made workflow scripts that fan work out to many agents at once.",
           "Shared retry, dedupe and tree-merge helpers inlined into every script.",
           "A health check that finds agents idle for 15 minutes or more.",
           "A monitor that tails workflow health alerts while find-stuck-workflows runs."
+        ],
+        "worksWith": [
+          "OpenCode",
+          "Antigravity CLI",
+          "Codex",
+          "Kilo",
+          "Copilot CLI",
+          "Agent Skills tools (skills only)"
         ]
       },
+      "docsDir": "site/docs/ak-parallel-workflows",
       "legal": {
         "lastUpdated": "2026-12-09",
         "contact": "https://github.com/chirag127/parallel-workflows-agent-plugin/issues",
@@ -450,8 +554,14 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
-          { "label": "Install the plugin", "command": "claude plugin install ak-ui-clear-paper@agent-plugins" }
+          {
+            "label": "Add the marketplace",
+            "command": "claude plugin marketplace add chirag127/agent-plugins"
+          },
+          {
+            "label": "Install the plugin",
+            "command": "claude plugin install ak-ui-clear-paper@agent-plugins"
+          }
         ],
         "notes": "Needs Claude Code 2.1.331 or later. The audit needs Playwright and @axe-core/playwright, installed once into the plugin data folder."
       },
@@ -513,8 +623,14 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Add the marketplace", "command": "claude plugin marketplace add chirag127/agent-plugins" },
-          { "label": "Install the plugin", "command": "claude plugin install ak-web-research@agent-plugins" }
+          {
+            "label": "Add the marketplace",
+            "command": "claude plugin marketplace add chirag127/agent-plugins"
+          },
+          {
+            "label": "Install the plugin",
+            "command": "claude plugin install ak-web-research@agent-plugins"
+          }
         ],
         "notes": "Needs Claude Code 2.1.331 or later. A Sonar MCP server and the GitHub CLI are optional."
       },
@@ -527,8 +643,17 @@
           "Routes each lookup: Context7 for library docs, gh for one repo, the official page for prices and limits, Sonar for broad questions.",
           "A background researcher with no file-write or shell tools.",
           "A spec miner that writes the behavior code enforces into OpenSpec files."
+        ],
+        "worksWith": [
+          "OpenCode",
+          "Antigravity CLI",
+          "Codex",
+          "Kilo",
+          "Copilot CLI",
+          "Agent Skills tools (skills only)"
         ]
       },
+      "docsDir": "site/docs/ak-web-research",
       "legal": {
         "lastUpdated": "2026-12-09",
         "contact": "https://github.com/chirag127/web-research-agent-plugin/issues",
@@ -579,13 +704,22 @@
       "license": "MIT",
       "install": {
         "commands": [
-          { "label": "Get the marketplace repo", "command": "git clone --recurse-submodules https://github.com/chirag127/agent-plugins.git" },
-          { "label": "Install dependencies", "command": "npm install" }
+          {
+            "label": "Get the marketplace repo",
+            "command": "git clone --recurse-submodules https://github.com/chirag127/agent-plugins.git"
+          },
+          {
+            "label": "Install dependencies",
+            "command": "npm install"
+          }
         ],
         "notes": "Runs from the agent-plugins repo root with Node.js 24.2 or later. There is no build step."
       },
       "details": {
-        "requirements": ["Node.js 24.2 or later", "Git"],
+        "requirements": [
+          "Node.js 24.2 or later",
+          "Git"
+        ],
         "features": [
           "Every hook stays async. Targets with no async hook model drop the hook and log it.",
           "A setting value is never written. Options become environment variable references.",
@@ -598,12 +732,24 @@
             "summary": "Write dist/ for one or more plugins.",
             "usage": "node tools/generator/src/cli.ts gen <pluginDir...> [--targets a,b] [--check] [--strict-async]",
             "options": [
-              { "flag": "--targets <a,b>", "description": "Build only these targets." },
-              { "flag": "--check", "description": "Write nothing. Exit 1 when dist/ is out of date." },
-              { "flag": "--strict-async", "description": "Fail on any hook that is not async." }
+              {
+                "flag": "--targets <a,b>",
+                "description": "Build only these targets."
+              },
+              {
+                "flag": "--check",
+                "description": "Write nothing. Exit 1 when dist/ is out of date."
+              },
+              {
+                "flag": "--strict-async",
+                "description": "Fail on any hook that is not async."
+              }
             ],
             "examples": [
-              { "command": "node tools/generator/src/cli.ts gen plugins/moa-agent-plugin", "description": "Build every target for one plugin." }
+              {
+                "command": "node tools/generator/src/cli.ts gen plugins/moa-agent-plugin",
+                "description": "Build every target for one plugin."
+              }
             ]
           },
           {
@@ -611,16 +757,30 @@
             "summary": "Write dist/ for every plugin under plugins/.",
             "usage": "node tools/generator/src/cli.ts all [--root <marketplace>] [--check] [--strict-async]",
             "options": [
-              { "flag": "--root <marketplace>", "description": "Marketplace folder to read plugins from." },
-              { "flag": "--check", "description": "Write nothing. Exit 1 when any dist/ is out of date." },
-              { "flag": "--strict-async", "description": "Fail on any hook that is not async." }
+              {
+                "flag": "--root <marketplace>",
+                "description": "Marketplace folder to read plugins from."
+              },
+              {
+                "flag": "--check",
+                "description": "Write nothing. Exit 1 when any dist/ is out of date."
+              },
+              {
+                "flag": "--strict-async",
+                "description": "Fail on any hook that is not async."
+              }
             ]
           },
           {
             "name": "matrix",
             "summary": "Rewrite the static capability-matrix.json.",
             "usage": "node tools/generator/src/cli.ts matrix [--check]",
-            "options": [{ "flag": "--check", "description": "Write nothing. Exit 1 when the matrix is out of date." }]
+            "options": [
+              {
+                "flag": "--check",
+                "description": "Write nothing. Exit 1 when the matrix is out of date."
+              }
+            ]
           }
         ]
       },

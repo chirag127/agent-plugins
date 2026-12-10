@@ -18,9 +18,11 @@
     "opencode": {
       "tier": "full",
       "formatStatus": "LIKELY",
-      "install": "Copy dist/opencode into the project root. It adds .opencode/ and opencode.json; merge opencode.json if you already have one.",
-      "emittedFiles": 8,
+      "install": "Run node tools/generator/src/cli.ts install --project <dir> <pluginDir>. It writes <dir>/.opencode (agents, commands, plugins, skills, ak/) with absolute paths; --with-mcp also merges MCP servers into <dir>/.opencode/opencode.json.",
+      "emittedFiles": 9,
       "notes": [
+        "Each skill also gets a /<skill-id> command that loads the skill, like a Claude Code skill command.",
+        "Hooks and local MCP servers get CLAUDE_PLUGIN_ROOT and CLAUDE_PLUGIN_DATA set to the .opencode copy.",
         "Hooks run in the background through a generated OpenCode plugin; they never block a tool call.",
         "User setting api_key is read from the environment variable AK_SAMPLE_API_KEY.",
         "User setting base_url is read from the environment variable AK_SAMPLE_BASE_URL."
@@ -35,7 +37,7 @@
         {
           "component": "agents",
           "feature": "reviewer: model",
-          "reason": "OpenCode needs provider/model, not a Claude alias.",
+          "reason": "OpenCode needs provider/model, not a Claude alias; the agent uses the session model.",
           "status": "VERIFIED"
         },
         {
@@ -49,12 +51,6 @@
           "feature": "SessionEnd",
           "reason": "No matching OpenCode plugin hook is mapped.",
           "status": "GUESS"
-        },
-        {
-          "component": "scripts",
-          "feature": "CLAUDE_PLUGIN_* environment",
-          "reason": "A runtime script reads CLAUDE_PLUGIN_* variables, which this target does not set. The script must fall back on its own.",
-          "status": "LIKELY"
         }
       ]
     },

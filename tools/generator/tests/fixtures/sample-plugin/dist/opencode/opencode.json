@@ -9,6 +9,8 @@
           ".opencode/ak/ak-sample/src/server.mjs"
         ],
         "environment": {
+          "CLAUDE_PLUGIN_ROOT": ".opencode/ak/ak-sample",
+          "CLAUDE_PLUGIN_DATA": ".opencode/ak-data/ak-sample",
           "SAMPLE_BASE_URL": "{env:AK_SAMPLE_BASE_URL}",
           "SAMPLE_API_KEY": "{env:AK_SAMPLE_API_KEY}"
         }

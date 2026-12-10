@@ -75,10 +75,13 @@
     "opencode": {
       "tier": "full",
       "formatStatus": "LIKELY",
-      "install": "Copy dist/opencode into the project root. It adds .opencode/ and opencode.json; merge opencode.json if you already have one.",
+      "install": "Run node tools/generator/src/cli.ts install --project <dir> <pluginDir>. It writes <dir>/.opencode (agents, commands, plugins, skills, ak/) with absolute paths; --with-mcp also merges MCP servers into <dir>/.opencode/opencode.json.",
       "sources": [
         "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/skills.mdx",
         "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/agents.mdx",
+        "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/commands.mdx",
+        "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/permissions.mdx",
+        "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/tools.mdx",
         "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx",
         "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/build/plugins/server.mdx"
       ],
@@ -86,22 +89,22 @@
         "skills": {
           "supported": true,
           "status": "VERIFIED",
-          "note": ".opencode/skills/<id>/SKILL.md with name and description."
+          "note": ".opencode/skills/<id>/SKILL.md with name and description. Each skill also gets a .opencode/commands/<id>.md command that loads it."
         },
         "agents": {
           "supported": true,
           "status": "VERIFIED",
-          "note": ".opencode/agents/<id>.md with description, mode: subagent and permissions."
+          "note": ".opencode/agents/<id>.md with description, mode: subagent and V2 permissions (edit, shell, subagent) from tools and disallowedTools."
         },
         "hooks": {
           "supported": true,
           "status": "LIKELY",
-          "note": "A generated .opencode/plugins/<plugin>.js runs PreToolUse and PostToolUse through ctx.tool.hook execute.before and execute.after, in the background. SessionStart runs once at plugin setup [GUESS]. Other events are dropped."
+          "note": "A generated .opencode/plugins/<plugin>.js runs hooks in the background: PreToolUse and PostToolUse through ctx.tool.hook execute.before and execute.after, UserPromptSubmit through ctx.session.hook prompt, PreCompact through compaction. V2 tool names and input fields are mapped to Claude names. SessionStart runs once at plugin setup [GUESS]. Other events are dropped."
         },
         "mcpServers": {
           "supported": true,
           "status": "VERIFIED",
-          "note": "opencode.json mcp.servers with type local (command array) or remote."
+          "note": "opencode.json mcp.servers with type local (command array, environment) or remote. Local servers get CLAUDE_PLUGIN_ROOT and CLAUDE_PLUGIN_DATA."
         },
         "lspServers": {
           "supported": false,

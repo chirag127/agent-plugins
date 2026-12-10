@@ -89,7 +89,13 @@ export function dropUnsupportedComponents(ctx: EmitContext): void {
 }
 
 /** Copy every skill folder under prefix, mapping placeholders in SKILL.md and text assets. */
-export function emitSkills(ctx: EmitContext, prefix: string, roots: PathRoots): void {
+export function emitSkills(
+  ctx: EmitContext,
+  prefix: string,
+  roots: PathRoots,
+  rewrite: (text: string) => string = s => s,
+): void {
+  const map = (text: string) => rewrite(mapText(ctx, text, roots));
   for (const skill of ctx.model.skills) {
     if (/\$\{?CLAUDE_PLUGIN_ROOT/.test(skill.rawContent) && ctx.target === 'skills') {
       addDrop(
@@ -99,13 +105,10 @@ export function emitSkills(ctx: EmitContext, prefix: string, roots: PathRoots): 
         'The skill points at plugin files, which are not copied in the skills-only target.',
       );
     }
-    ctx.files.set(`${prefix}${skill.id}/SKILL.md`, mapText(ctx, skill.rawContent, roots));
+    ctx.files.set(`${prefix}${skill.id}/SKILL.md`, map(skill.rawContent));
     for (const asset of skill.assets) {
       const text = asText(asset.content);
-      ctx.files.set(
-        `${prefix}${skill.id}/${asset.relPath}`,
-        text === undefined ? asset.content : mapText(ctx, text, roots),
-      );
+      ctx.files.set(`${prefix}${skill.id}/${asset.relPath}`, text === undefined ? asset.content : map(text));
     }
   }
 }

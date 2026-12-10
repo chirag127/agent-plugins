@@ -8,6 +8,9 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 You review changes. Report findings with file and line. Do not edit files.

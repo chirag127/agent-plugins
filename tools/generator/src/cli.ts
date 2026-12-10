@@ -4,6 +4,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { staticCapabilityMatrix } from './capabilities.ts';
 import { diffGenerated, generatePlugin, writeGenerated } from './generate.ts';
+import { installOpencode } from './install.ts';
 import { listPluginDirs } from './plugins.ts';
 import { ALL_EMIT_TARGETS, type EmitTarget } from './types.ts';
 import { stableJson } from './util/fs.ts';
@@ -14,9 +15,13 @@ Usage:
   node tools/generator/src/cli.ts gen <pluginDir...> [--targets a,b] [--check] [--strict-async]
   node tools/generator/src/cli.ts all [--root <marketplace>] [--check] [--strict-async]
   node tools/generator/src/cli.ts matrix [--check]
+  node tools/generator/src/cli.ts install --project <dir> (<pluginDir...> | --all [--root <marketplace>])
+                                  [--exclude name,name] [--with-mcp]
 
 Targets: ${ALL_EMIT_TARGETS.join(', ')}.
 --check writes nothing and exits 1 when the output on disk is out of date.
+install writes the OpenCode output into <dir>/.opencode (agents, commands, plugins, skills, ak/).
+--with-mcp also merges the plugins' MCP servers into <dir>/.opencode/opencode.json.
 `;
 
 export const MATRIX_FILE = path.resolve(import.meta.dirname, '..', 'capability-matrix.json');
@@ -73,6 +78,10 @@ export function main(argv: string[]): number {
       check: { type: 'boolean', default: false },
       'strict-async': { type: 'boolean', default: false },
       root: { type: 'string' },
+      project: { type: 'string' },
+      all: { type: 'boolean', default: false },
+      exclude: { type: 'string' },
+      'with-mcp': { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
@@ -95,6 +104,25 @@ export function main(argv: string[]): number {
       const ok = syncMatrix(values.check);
       console.log(ok ? 'ok capability-matrix.json is current' : 'FAIL capability-matrix.json is out of date');
       return ok ? 0 : 1;
+    }
+    case 'install': {
+      if (!values.project) throw new Error('install needs --project <dir>.');
+      const dirs = values.all ? listPluginDirs(values.root ?? process.cwd()) : rest;
+      if (dirs.length === 0) throw new Error('install needs plugin folders or --all.');
+      const result = installOpencode(dirs, {
+        projectDir: values.project,
+        withMcp: values['with-mcp'],
+        exclude: (values.exclude ?? '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean),
+      });
+      for (const p of result.plugins) {
+        console.log(`ok ${p.name}: installed ${p.files.length} files into ${result.projectDir}`);
+      }
+      for (const s of result.skipped) console.log(`skip ${s}: excluded`);
+      for (const r of result.register) console.log(`register ${r}`);
+      return 0;
     }
     default:
       throw new Error(`Unknown command: ${command}\n${HELP}`);

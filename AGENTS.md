@@ -20,6 +20,7 @@ This repo is the `agent-plugins` marketplace. Each plugin is a git submodule und
 | Test | `npm test` |
 | Generate one plugin | `npm run gen -- gen plugins/<repo>` |
 | Generate all plugins | `npm run gen -- all` |
+| Install OpenCode output into a project | `npm run gen -- install --project <dir> --all --exclude <name,...> [--with-mcp]` |
 | Validate | `npm run ci:validate` |
 | Evals | `npm run ci:eval -- --threshold 0.8` |
 | Regen check | `npm run ci:regen` |
@@ -34,11 +35,11 @@ $ npm run typecheck
 
 $ npm run lint
 > biome check tools ci
-Checked 23 files in 20ms. No fixes applied.
+Checked 26 files in 20ms. No fixes applied.
 
 $ npm test
-ℹ tests 24
-ℹ pass 24
+ℹ tests 35
+ℹ pass 35
 ℹ fail 0
 
 $ npm run ci:sanitize

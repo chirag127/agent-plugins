@@ -51,23 +51,38 @@ export const TARGET_SPECS: Record<TargetName, TargetCapabilitySpec> = {
     tier: 'full',
     formatStatus: 'LIKELY',
     install:
-      'Copy dist/opencode into the project root. It adds .opencode/ and opencode.json; merge opencode.json if you already have one.',
+      'Run node tools/generator/src/cli.ts install --project <dir> <pluginDir>. It writes <dir>/.opencode (agents, commands, plugins, skills, ak/) with absolute paths; --with-mcp also merges MCP servers into <dir>/.opencode/opencode.json.',
     sources: [
       'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/skills.mdx',
       'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/agents.mdx',
+      'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/commands.mdx',
+      'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/permissions.mdx',
+      'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/tools.mdx',
       'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx',
       'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/build/plugins/server.mdx',
     ],
     supported: unsupportedRest(
       {
-        skills: support(true, 'VERIFIED', '.opencode/skills/<id>/SKILL.md with name and description.'),
-        agents: support(true, 'VERIFIED', '.opencode/agents/<id>.md with description, mode: subagent and permissions.'),
+        skills: support(
+          true,
+          'VERIFIED',
+          '.opencode/skills/<id>/SKILL.md with name and description. Each skill also gets a .opencode/commands/<id>.md command that loads it.',
+        ),
+        agents: support(
+          true,
+          'VERIFIED',
+          '.opencode/agents/<id>.md with description, mode: subagent and V2 permissions (edit, shell, subagent) from tools and disallowedTools.',
+        ),
         hooks: support(
           true,
           'LIKELY',
-          'A generated .opencode/plugins/<plugin>.js runs PreToolUse and PostToolUse through ctx.tool.hook execute.before and execute.after, in the background. SessionStart runs once at plugin setup [GUESS]. Other events are dropped.',
+          'A generated .opencode/plugins/<plugin>.js runs hooks in the background: PreToolUse and PostToolUse through ctx.tool.hook execute.before and execute.after, UserPromptSubmit through ctx.session.hook prompt, PreCompact through compaction. V2 tool names and input fields are mapped to Claude names. SessionStart runs once at plugin setup [GUESS]. Other events are dropped.',
         ),
-        mcpServers: support(true, 'VERIFIED', 'opencode.json mcp.servers with type local (command array) or remote.'),
+        mcpServers: support(
+          true,
+          'VERIFIED',
+          'opencode.json mcp.servers with type local (command array, environment) or remote. Local servers get CLAUDE_PLUGIN_ROOT and CLAUDE_PLUGIN_DATA.',
+        ),
         workflows: NO_WORKFLOWS,
         dependencies: NO_DEPENDENCIES,
         userConfig: support(true, 'LIKELY', 'Becomes {env:NAME} references. Set the variables before you start.'),

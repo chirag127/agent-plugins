@@ -2,6 +2,11 @@
 
 This repo is the `agent-plugins` marketplace. Each plugin is a git submodule under `plugins/`. The repo also holds the multi-target generator (`tools/generator/`) and the CI gates (`ci/`).
 
+Read [repository knowledge](./okf/index.md) and [workspace rules](C:/ws/AGENTS.md).
+Each plugin owns its leaf knowledge. This umbrella owns shared generation, catalog,
+and marketplace policy. When publication is requested, commit and push child changes
+before updating the umbrella gitlink.
+
 ## Rules
 
 - The repo is public. Never commit keys, tokens, user home paths or private host names. Run the sanitizer before every push.

@@ -24,19 +24,55 @@ const OLD_URLS = [
 ];
 
 describe('site content', () => {
-  const { site } = buildSite(loadConfig());
+  const config = loadConfig();
+  const { site, projects } = buildSite(config);
 
   it('keeps every old URL path', () => {
     for (const url of OLD_URLS) expect(site.routes).toContain(url);
   });
 
-  it('has the 9 projects with privacy and terms pages each', () => {
-    expect(site.projects).toHaveLength(9);
+  it('has eight Claude plugins, two native extensions and the generator with policy pages', () => {
+    expect(site.projects.filter((project) => project.type === 'plugin')).toHaveLength(8);
+    expect(site.projects.filter((project) => project.type === 'omp-extension')).toHaveLength(2);
+    expect(site.projects.filter((project) => project.type === 'cli').map((project) => project.slug)).toEqual([
+      'ak-gen',
+    ]);
     for (const project of site.projects) {
       const slugs = project.pages.map((page) => page.slug);
       expect(slugs).toContain('privacy');
       expect(slugs).toContain('terms');
       expect(slugs[0]).toBe('');
+    }
+  });
+
+  it('keeps native discovery separate from Claude installation and local source discovery', () => {
+    const native = config.projects.filter((project) => project.type === 'omp-extension');
+    expect(native.map((project) => [project.native?.packageId, project.repoUrl, project.native?.sourcePath])).toEqual([
+      ['omp-live-text', 'https://github.com/chirag127/omp-live-text', 'omp-extensions/extensions/live-text'],
+      [
+        'omp-voice-coding-assistant',
+        'https://github.com/chirag127/omp-live',
+        'omp-extensions/extensions/voice-coding-assistant',
+      ],
+    ]);
+    expect(site.groups.find((group) => group.type === 'omp-extension')?.slugs).toEqual([
+      'omp-live-text',
+      'omp-voice-coding-assistant',
+    ]);
+    for (const project of native) {
+      expect(project.path).toBeUndefined();
+      expect(project.native?.entrypoint).toBe('./index.ts');
+      const built = projects.find((entry) => entry.project.slug === project.slug)?.built;
+      expect(built?.ownFolder).toBe(false);
+      expect(built?.pages.some((page) => page.slug === 'source')).toBe(false);
+      const install = built?.pages.find((page) => page.slug === 'install')?.body;
+      expect(install).toContain('not a Claude marketplace plugin or an ak-gen compatibility target');
+      expect(install).toContain('omp --extension ./index.ts');
+      expect(install).not.toContain('claude plugin install');
+      expect(install).not.toContain('Start a new Claude Code session');
+    }
+    for (const excluded of ['dynamic-workflows', 'gemini-cadence', 'seo', 'dsh']) {
+      expect(config.projects.map((project) => project.slug)).not.toContain(excluded);
     }
   });
 

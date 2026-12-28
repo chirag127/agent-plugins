@@ -661,6 +661,21 @@ function cliPages(ctx: Ctx): PageSpec[] {
   return pages;
 }
 
+// Native entries are remote catalog records, not Claude plugins or generator inputs.
+function nativePages(ctx: Ctx): PageSpec[] {
+  const native = ctx.project.native;
+  if (!native) throw new Error(`${ctx.project.slug}: native package metadata is required`);
+  const boundary = [
+    'Native OMP extension only. This is not a Claude marketplace plugin or an ak-gen compatibility target.',
+    `Package ID: ${code(native.packageId)}. Runtime entry: ${code(native.entrypoint)} (declared in main and omp.extensions).`,
+    `Source remains at ${code(native.sourcePath)} in the sibling omp-extensions checkout. This catalog does not move, register or install it.`,
+    'Load once per session: use an explicit extension path or package registration, never both. No npm publication is assumed.',
+  ].join('\n\n');
+  return cliPages(ctx).map((page) =>
+    page.slug === '' || page.slug === 'install' ? { ...page, body: `${boundary}\n\n${page.body}` } : page,
+  );
+}
+
 // ---------- extra pages (README sections, source, support) ----------
 
 const README_PAGES = [
@@ -846,12 +861,22 @@ export interface ProjectBuild {
 }
 
 export function buildProject(ctx: Ctx, shared: boolean): ProjectBuild {
-  const base = ctx.project.type === 'plugin' ? pluginPages(ctx) : ctx.project.type === 'cli' ? cliPages(ctx) : [];
+  const base =
+    ctx.project.type === 'plugin'
+      ? pluginPages(ctx)
+      : ctx.project.type === 'omp-extension'
+        ? nativePages(ctx)
+        : ctx.project.type === 'cli'
+          ? cliPages(ctx)
+          : [];
   if (base.length === 0)
     throw new Error(`${ctx.project.slug}: type ${ctx.project.type} has no page template on this site`);
   const pages = [...base];
   const have = new Set(pages.map((page) => page.slug));
-  const ownFolder = !shared && (!samePath(ctx.projectRoot, ctx.repoRoot) || isRepoRoot(ctx.projectRoot));
+  const ownFolder =
+    ctx.project.type !== 'omp-extension' &&
+    !shared &&
+    (!samePath(ctx.projectRoot, ctx.repoRoot) || isRepoRoot(ctx.projectRoot));
   if (ownFolder) pages.push(...readmePages(ctx, have));
   if (!have.has('source') && ownFolder) {
     const page = sourcePage(ctx);

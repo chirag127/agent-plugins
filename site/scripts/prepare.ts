@@ -62,6 +62,12 @@ export function loadConfig(file = CONFIG_FILE): SiteConfig {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(project.slug)) throw new Error(`Invalid project slug: ${project.slug}`);
     if (seen.has(project.slug)) throw new Error(`Project slug used twice: ${project.slug}`);
     seen.add(project.slug);
+    if (project.type === 'omp-extension') {
+      if (!project.native?.packageId || !project.native.entrypoint || !project.native.sourcePath) {
+        throw new Error(`${project.slug}: native package metadata is required`);
+      }
+      if (project.path) throw new Error(`${project.slug}: native catalog entries must not load local source paths`);
+    }
   }
   return config;
 }

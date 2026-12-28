@@ -1,6 +1,15 @@
 // Types for site.config.json and generated content metadata.
 
-export type ProjectType = 'plugin' | 'cli' | 'extension' | 'userscript' | 'library' | 'webapp' | 'android' | 'data';
+export type ProjectType =
+  | 'plugin'
+  | 'omp-extension'
+  | 'cli'
+  | 'extension'
+  | 'userscript'
+  | 'library'
+  | 'webapp'
+  | 'android'
+  | 'data';
 
 export const PROJECT_TYPES: readonly ProjectType[] = [
   'extension',
@@ -8,6 +17,7 @@ export const PROJECT_TYPES: readonly ProjectType[] = [
   'cli',
   'library',
   'plugin',
+  'omp-extension',
   'webapp',
   'android',
   'data',
@@ -19,6 +29,7 @@ export const TYPE_LABELS: Record<ProjectType, string> = {
   cli: 'CLI tool',
   library: 'Library',
   plugin: 'Agent plugin',
+  'omp-extension': 'Native OMP extension',
   webapp: 'Web app',
   android: 'Android app',
   data: 'Filter list or data',
@@ -30,6 +41,7 @@ export const TYPE_GROUP_LABELS: Record<ProjectType, string> = {
   cli: 'CLI tools',
   library: 'Libraries',
   plugin: 'Agent plugins',
+  'omp-extension': 'Native OMP extensions',
   webapp: 'Web apps',
   android: 'Android apps',
   data: 'Filter lists and data',
@@ -62,6 +74,11 @@ export interface ProjectConfig {
   path?: string;
   homepage?: string;
   license?: string;
+  native?: {
+    packageId: string;
+    entrypoint: string;
+    sourcePath: string;
+  };
   install?: {
     commands?: InstallCommand[];
     url?: string;

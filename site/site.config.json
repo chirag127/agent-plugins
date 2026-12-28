@@ -1,8 +1,7 @@
 {
-  "$schema": "https://raw.githubusercontent.com/chirag127/project-pages/main/schema/site.config.schema.json",
   "site": {
     "title": "agent-plugins",
-    "description": "The ak-* plugins for Claude Code: what each one adds, how to install it, what changed, and what data it touches.",
+    "description": "Discover eight authored Claude plugins, their generated agent formats, and two native OMP extensions. Native extensions keep their own source and loader contracts; they are not Claude marketplace packages.",
     "url": "https://agent-plugins.pages.dev",
     "repoUrl": "https://github.com/chirag127/agent-plugins"
   },
@@ -692,6 +691,89 @@
             "reason": "So it can use any search or docs server you have. It denies Write, Edit, Bash and PowerShell."
           }
         ]
+      }
+    },
+    {
+      "slug": "omp-live-text",
+      "name": "OMP Live Text",
+      "type": "omp-extension",
+      "repoUrl": "https://github.com/chirag127/omp-live-text",
+      "summary": "An independent text overlay for coding-agent steering while the live panel stays open. Native OMP only; no audio or network calls of its own.",
+      "license": "MIT",
+      "native": {
+        "packageId": "omp-live-text",
+        "entrypoint": "./index.ts",
+        "sourcePath": "omp-extensions/extensions/live-text"
+      },
+      "install": {
+        "commands": [
+          { "label": "From the existing live-text source directory, load a new OMP session", "command": "omp --extension ./index.ts" }
+        ],
+        "notes": "Use the upstream README for pinned dependency setup. To work in another project, launch OMP there with the absolute path to this extension's index.ts. The existing source checkout stays in place. Load once; do not also register the package."
+      },
+      "details": {
+        "requirements": ["OMP 19.8.6", "Bun 1.4.4 or newer", "Main interactive TUI session"],
+        "features": [
+          "Opens /live-text or Ctrl+Alt+T without replacing or stopping the live panel.",
+          "Enter sends a coding-agent steer; Escape retains an in-memory draft.",
+          "Does not patch provider transport or require separate provider credentials."
+        ],
+        "commands": [
+          { "name": "/live-text", "summary": "Open the independent coding-agent text overlay.", "usage": "/live-text" }
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-28",
+        "contact": "https://github.com/chirag127/omp-live-text/issues",
+        "dataCollected": [{ "data": "Text entered in the overlay.", "purpose": "To submit an explicit coding-agent steer." }],
+        "dataStored": [{ "data": "Unsubmitted draft text.", "location": "Session memory only." }],
+        "dataSent": [{ "data": "Submitted text.", "recipient": "OMP's configured coding-agent route.", "purpose": "To steer the coding agent; the extension makes no direct network calls." }],
+        "retention": "Escape and send errors retain the draft. Successful submission, completed session switch and shutdown clear it. Submitted text follows normal OMP transcript and provider handling.",
+        "permissions": [{ "name": "Main TUI overlay and terminal input listener", "reason": "Open the editor and submit text through the public extension API." }],
+        "notes": "Offline source inspection does not establish physical shortcut delivery or behavior during an installed live call. See the source README for lifecycle and compatibility limits."
+      }
+    },
+    {
+      "slug": "omp-voice-coding-assistant",
+      "name": "OMP Voice Coding Assistant",
+      "type": "omp-extension",
+      "repoUrl": "https://github.com/chirag127/omp-live",
+      "summary": "Provider-neutral live voice, transcript-only dictation and correlated coding delegation for the main OMP TUI. Separate from OMP's built-in /live interface.",
+      "license": "MIT",
+      "native": {
+        "packageId": "omp-voice-coding-assistant",
+        "entrypoint": "./index.ts",
+        "sourcePath": "omp-extensions/extensions/voice-coding-assistant"
+      },
+      "install": {
+        "commands": [
+          { "label": "From the existing voice-coding-assistant source directory, load a new OMP session", "command": "omp --extension ./index.ts" }
+        ],
+        "notes": "Use the upstream README for pinned dependency setup. Alternatively link this source directory once with omp plugin link and start a new session; never combine linking and explicit loading. For another project, pass the absolute index.ts path. The GitHub repository remains chirag127/omp-live; the package ID and local directory are not the remote name. Starting voice can incur provider charges; /voice ui does not connect or load audio."
+      },
+      "details": {
+        "requirements": ["OMP 19.8.6", "Bun 1.4.4 or newer", "Main interactive TUI session"],
+        "features": [
+          "Keeps the normal composer, complete final transcripts and a passive status widget.",
+          "Supports live conversation and transcript-only dictation with correlated coding requests.",
+          "Preserves public OMP_LIVE_* settings and adapter APIs; no core rebuild or private bridge required."
+        ],
+        "commands": [
+          { "name": "/voice ui", "summary": "Open controls without connecting to a provider or loading audio.", "usage": "/voice ui" },
+          { "name": "/voice status", "summary": "Show provider/model, connection, mute and coding-request state.", "usage": "/voice status" },
+          { "name": "/voice", "summary": "Explicitly start the selected mode. May send audio/context and incur provider charges.", "usage": "/voice" },
+          { "name": "/voice stop", "summary": "Stop voice; does not undo incurred usage or cancel admitted coding work.", "usage": "/voice stop" }
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-28",
+        "contact": "https://github.com/chirag127/omp-live/issues",
+        "dataCollected": [{ "data": "Microphone audio, typed voice text and selected coding context when explicitly started.", "purpose": "Live conversation, dictation and coding delegation." }],
+        "dataStored": [{ "data": "Final transcripts and call markers.", "location": "Normal OMP conversation persistence; no separate transcript recorder." }],
+        "dataSent": [{ "data": "Live microphone audio, coding system instructions, bounded selected-branch history and correlated results. Dictation sends audio without coding history or tools.", "recipient": "The selected voice provider.", "purpose": "Voice responses, transcription and requested coding delegation." }],
+        "retention": "The extension does not persist audio, credentials or resume handles. Normal OMP conversation persistence and the selected provider's retention policies apply.",
+        "permissions": [{ "name": "Microphone, speaker and provider connection on explicit start", "reason": "Run the selected voice mode. Registration and /voice ui do not start these resources." }],
+        "notes": "Provider billing is independent of the coding plan. Review project data rules and provider budgets before starting. Offline checks do not prove provider access, hardware audio or end-to-end interoperability. The source README documents configuration, privacy and limits."
       }
     },
     {

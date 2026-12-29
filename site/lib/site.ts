@@ -1,5 +1,5 @@
 // Typed access to lib/generated/site.json (written by scripts/prepare.ts) and the sidebar built from it.
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+import type { SidebarNavGroup, SidebarProps } from '@chirag127/oriz-core';
 import type { GeneratedPage, GeneratedProject, GeneratedSite } from '../scripts/prepare.ts';
 import data from './generated/site.json';
 
@@ -20,21 +20,22 @@ export function pageByHref(
   return undefined;
 }
 
-export function buildNav(): SiteNav {
+export function buildNav(): SidebarProps {
   const ordered = SITE.groups.flatMap((group) =>
     group.slugs.map((slug) => projectBySlug(slug)).filter((p): p is GeneratedProject => p !== undefined),
   );
-  const groups: NavGroup[] = ordered.map((project) => ({
-    title: project.name,
-    items: project.pages.map((page) => ({ title: page.label, href: page.href })),
+  const groups: SidebarNavGroup[] = ordered.map((project) => ({
+    label: project.name,
+    collapsible: true,
+    items: project.pages.map((page) => ({ label: page.label, href: page.href })),
   }));
   return {
     label: 'Site',
     items: [
-      { title: 'Home', href: '/' },
-      { title: 'All projects', href: '/projects/', badge: String(SITE.projects.length) },
-      { title: 'Compare projects', href: '/compare/' },
-      { title: 'Changelog', href: '/changelog/' },
+      { label: 'Home', href: '/' },
+      { label: `All projects (${SITE.projects.length})`, href: '/projects/' },
+      { label: 'Compare projects', href: '/compare/' },
+      { label: 'Changelog', href: '/changelog/' },
     ],
     groups,
   };

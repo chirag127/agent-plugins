@@ -1,27 +1,28 @@
 'use client';
 
-import { type Crumb, type SiteNav, SiteShell } from '@chirag127/layout';
+import type { NavItem, SidebarProps } from '@chirag127/oriz-core';
+import { OrizBreadcrumbs, OrizPageFrame } from '@chirag127/oriz-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 interface ShellProps {
-  readonly nav: SiteNav;
+  readonly nav: SidebarProps;
   readonly titles: Record<string, string>;
   readonly siteName: string;
   readonly repoUrl?: string;
   readonly children: ReactNode;
 }
 
-function crumbsFor(pathname: string, titles: Record<string, string>): Crumb[] {
+function crumbsFor(pathname: string, titles: Record<string, string>): NavItem[] {
   if (pathname === '/') return [];
   const parts = pathname.split('/').filter(Boolean);
-  const crumbs: Crumb[] = [{ title: 'Home', href: '/' }];
+  const crumbs: NavItem[] = [{ label: 'Home', href: '/' }];
   parts.forEach((_part, index) => {
     const href = `/${parts.slice(0, index + 1).join('/')}/`;
     const title = titles[href];
     if (!title) return;
-    crumbs.push(index === parts.length - 1 ? { title } : { title, href });
+    crumbs.push({ label: title, href });
   });
   return crumbs;
 }
@@ -40,32 +41,35 @@ export function Shell({ nav, titles, siteName, repoUrl, children }: ShellProps) 
   const pathname = usePathname() ?? '/';
   const year = new Date().getFullYear();
   return (
-    <SiteShell
-      brand={{ name: siteName, href: '/', icon: BRAND_ICON }}
-      nav={nav}
+    <OrizPageFrame
+      header={{
+        name: siteName,
+        homeHref: '/',
+        brandIcon: BRAND_ICON,
+        search: { bundlePath: '/pagefind/', placeholder: 'Search the docs...' },
+      }}
+      sidebar={nav}
       currentPath={pathname}
-      breadcrumbs={crumbsFor(pathname, titles)}
+      beforeContent={<OrizBreadcrumbs items={crumbsFor(pathname, titles)} linkComponent={Link} />}
       linkComponent={Link}
-      contentWidth="full"
-      search={{ placeholder: 'Search the docs...' }}
       footer={{
-        brandName: siteName,
-        tagline: 'Plugins for Claude Code and other coding agents. Free and open source (MIT).',
+        name: siteName,
+        blurb: 'Plugins for Claude Code and other coding agents. Free and open source (MIT).',
         columns: [
           {
             title: 'Site',
             items: [
-              { title: 'All projects', href: '/projects/' },
-              { title: 'Compare projects', href: '/compare/' },
-              { title: 'Changelog', href: '/changelog/' },
+              { label: 'All projects', href: '/projects/' },
+              { label: 'Compare projects', href: '/compare/' },
+              { label: 'Changelog', href: '/changelog/' },
             ],
           },
           {
             title: 'More',
             items: [
-              ...(repoUrl ? [{ title: 'Source code', href: repoUrl }] : []),
-              { title: 'llms.txt', href: '/llms.txt' },
-              { title: 'Oriz home', href: 'https://oriz.in/' },
+              ...(repoUrl ? [{ label: 'Source code', href: repoUrl }] : []),
+              { label: 'llms.txt', href: '/llms.txt' },
+              { label: 'Oriz home', href: 'https://oriz.in/' },
             ],
           },
         ],
@@ -73,6 +77,6 @@ export function Shell({ nav, titles, siteName, repoUrl, children }: ShellProps) 
       }}
     >
       {children}
-    </SiteShell>
+    </OrizPageFrame>
   );
 }

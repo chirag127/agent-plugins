@@ -1,8 +1,7 @@
-@import "tailwindcss";
-@import "@chirag127/layout/theme.css";
+@import "@chirag127/oriz-theme/globals.css";
+@import "@chirag127/oriz-theme/shell.css";
+@import "@chirag127/oriz-react/sources.css";
 @plugin "@tailwindcss/typography";
-/* Shell components from oriz-kit ship as built JS; let Tailwind scan them. */
-@source "../node_modules/@chirag127/layout/dist";
 
 @layer base {
   * {
